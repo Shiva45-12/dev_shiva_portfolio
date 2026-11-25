@@ -1,6 +1,7 @@
+'use client';
+
 import React, { useState, useEffect } from 'react';
-import { Download, Menu, X, ArrowUpRight } from 'lucide-react';
-import fullLogo from '../assets/full-logo-tight.png';
+import { Download, Menu, X, Home, ArrowUpRight, Send } from 'lucide-react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,12 +9,11 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const navLinks = [
-    { name: 'Home', href: '#home' },
+    { name: 'Home', href: '#home', hasIcon: true },
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Achievements', href: '#achievements' },
     { name: 'Education', href: '#education' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -21,8 +21,19 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
+
+      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'contact'];
+      const scrollPos = window.scrollY + 180;
+
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sections[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(sections[i]);
+          break;
+        }
+      }
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -30,29 +41,33 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'bg-[#07050e]/80 backdrop-blur-xl border-b border-purple-900/30 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.5)]'
-          : 'bg-transparent py-4 md:py-5'
+          ? 'py-2 bg-white/80 backdrop-blur-xl shadow-[0_2px_15px_rgba(0,0,0,0.06)]'
+          : 'py-2 sm:py-3 bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3 sm:gap-4">
           
-          {/* Logo / Full Logo (SV + Shiva Vishwakarma) */}
+          {/* ============================================================== */}
+          {/* LEFT: BRAND PILL CAPSULE (Logo + Shiva Vishwakarma + Software Developer) */}
+          {/* ============================================================== */}
           <a
             href="#home"
-            className="flex items-center group transition-transform duration-300 hover:scale-[1.03]"
+            className="group inline-flex items-center select-none cursor-pointer"
           >
-            <div className="relative h-10 sm:h-12 md:h-13 flex items-center">
+            <div className="rounded-full bg-white/95 hover:bg-white shadow-[0_2px_14px_rgba(0,0,0,0.07)] border border-slate-200/80 px-3.5 sm:px-4 py-1.5 flex items-center transition-all duration-300 hover:shadow-[0_4px_18px_rgba(0,0,0,0.1)] hover:scale-[1.01]">
               <img
-                src={fullLogo}
-                alt="Shiva Vishwakarma - MERN Stack Developer"
-                className="h-full w-auto object-contain drop-shadow-[0_0_15px_rgba(168,85,247,0.5)]"
+                src="/logo.png"
+                alt="Shiva Vishwakarma - Software Developer"
+                className="h-6 sm:h-7 md:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.01]"
               />
             </div>
           </a>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden xl:flex items-center gap-1.5 p-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
+          {/* ============================================================== */}
+          {/* CENTER: FLOATING NAVIGATION LINKS PILL CAPSULE */}
+          {/* ============================================================== */}
+          <nav className="hidden lg:flex items-center rounded-full bg-white/95 shadow-[0_2px_18px_rgba(0,0,0,0.07)] border border-slate-200/80 p-1 gap-1 select-none backdrop-blur-md">
             {navLinks.map((link) => {
               const isActive = activeSection === link.name.toLowerCase();
               return (
@@ -60,113 +75,115 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setActiveSection(link.name.toLowerCase())}
-                  className={`px-4 py-1.5 rounded-full text-xs md:text-sm font-medium transition-all duration-300 ${
+                  className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-[0_0_15px_rgba(147,51,234,0.6)] font-semibold'
-                      : 'text-gray-300 hover:text-white hover:bg-white/[0.06]'
+                      ? 'bg-black text-white font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.25)]'
+                      : 'text-zinc-700 hover:text-black font-medium hover:bg-zinc-100/80'
                   }`}
                 >
-                  {link.name}
+                  {link.hasIcon && (
+                    <Home
+                      className={`w-3.5 h-3.5 mr-1.5 transition-colors ${
+                        isActive ? 'text-white fill-current' : 'text-zinc-600'
+                      }`}
+                    />
+                  )}
+                  <span>{link.name}</span>
                 </a>
               );
             })}
           </nav>
 
-          {/* Medium Screen Nav (slightly condensed) */}
-          <nav className="hidden lg:flex xl:hidden items-center gap-1 p-1 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md">
-            {navLinks.slice(0, 6).map((link) => {
-              const isActive = activeSection === link.name.toLowerCase();
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setActiveSection(link.name.toLowerCase())}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                    isActive
-                      ? 'bg-purple-600 text-white shadow-[0_0_12px_rgba(147,51,234,0.6)] font-semibold'
-                      : 'text-gray-300 hover:text-white hover:bg-white/[0.06]'
-                  }`}
-                >
-                  {link.name}
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Right Action: Download CV Button */}
-          <div className="hidden sm:flex items-center gap-4">
+          {/* ============================================================== */}
+          {/* RIGHT: CONTACT ME SOLID BLACK PILL BUTTON */}
+          {/* ============================================================== */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            {/* Desktop / Tablet Contact Me */}
             <a
-              href="/Shiva_Vishwakarma_Resume.pdf"
-              download="Shiva_Vishwakarma_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs md:text-sm font-medium text-white bg-[#140e28]/90 hover:bg-[#1f143d] border border-purple-500/30 hover:border-purple-400 shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] transition-all duration-300 group cursor-pointer"
+              href="#contact"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-black hover:bg-zinc-800 shadow-[0_2px_12px_rgba(0,0,0,0.18)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.25)] transition-all duration-200 group cursor-pointer"
             >
-              <span>Download CV</span>
-              <Download className="w-4 h-4 text-purple-300 group-hover:translate-y-0.5 transition-transform duration-200" />
+              <span>Contact Me</span>
+              <Send className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
             </a>
-          </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex sm:hidden items-center gap-2">
+            {/* Mobile Contact Me (Compact Pill) */}
             <a
-              href="/Shiva_Vishwakarma_Resume.pdf"
-              download="Shiva_Vishwakarma_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-white bg-purple-600/90 border border-purple-400/40 cursor-pointer"
+              href="#contact"
+              className="inline-flex sm:hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-black shadow-md cursor-pointer"
             >
-              <span>CV</span>
-              <Download className="w-3.5 h-3.5" />
+              <span>Contact</span>
+              <Send className="w-3 h-3 text-white" />
             </a>
+
+            {/* Mobile Hamburger Toggle Button */}
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-xl bg-white/[0.06] border border-white/[0.1] text-gray-200 hover:text-white hover:bg-white/[0.1] transition-colors"
+              className="p-1.5 sm:p-2 rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] border border-slate-200 text-zinc-800 hover:text-black hover:bg-zinc-50 transition-colors lg:hidden cursor-pointer"
               aria-label="Toggle Navigation Menu"
             >
-              {isOpen ? <X className="w-5 h-5 text-purple-400" /> : <Menu className="w-5 h-5" />}
+              {isOpen ? <X className="w-4 h-4 text-black" /> : <Menu className="w-4 h-4 text-zinc-800" />}
             </button>
           </div>
+
         </div>
       </div>
 
-      {/* Mobile Drawer Menu */}
+      {/* ============================================================== */}
+      {/* MOBILE RESPONSIVE SLIDE-DOWN DRAWER MENU */}
+      {/* ============================================================== */}
       {isOpen && (
-        <div className="sm:hidden fixed inset-x-0 top-[60px] bg-[#090516]/95 backdrop-blur-2xl border-b border-purple-900/40 px-6 py-6 shadow-2xl transition-all">
-          <div className="flex flex-col gap-2">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.name.toLowerCase();
-              return (
+        <div className="lg:hidden max-w-7xl mx-auto px-4 sm:px-6 pt-2">
+          <div className="rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200 shadow-2xl p-4 text-left transition-all duration-300">
+            <div className="flex flex-col gap-1">
+              {navLinks.map((link) => {
+                const isActive = activeSection === link.name.toLowerCase();
+                return (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    onClick={() => {
+                      setActiveSection(link.name.toLowerCase());
+                      setIsOpen(false);
+                    }}
+                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
+                      isActive
+                        ? 'bg-black text-white font-semibold shadow-md'
+                        : 'text-zinc-700 hover:text-black hover:bg-zinc-100 font-medium'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      {link.hasIcon && (
+                        <Home className={`w-4 h-4 ${isActive ? 'text-white fill-current' : 'text-zinc-600'}`} />
+                      )}
+                      <span>{link.name}</span>
+                    </div>
+                    <ArrowUpRight className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-zinc-400'}`} />
+                  </a>
+                );
+              })}
+
+              <div className="pt-2 mt-1 border-t border-slate-200 flex flex-col gap-2">
                 <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => {
-                    setActiveSection(link.name.toLowerCase());
-                    setIsOpen(false);
-                  }}
-                  className={`flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all ${
-                    isActive
-                      ? 'bg-gradient-to-r from-purple-600/30 to-indigo-600/20 text-purple-300 border border-purple-500/40 font-semibold'
-                      : 'text-gray-300 hover:text-white hover:bg-white/[0.05]'
-                  }`}
+                  href="#contact"
+                  onClick={() => setIsOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl text-sm font-semibold text-white bg-black hover:bg-zinc-800 shadow-md cursor-pointer"
                 >
-                  <span>{link.name}</span>
-                  <ArrowUpRight className="w-4 h-4 opacity-50" />
+                  <span>Contact Me</span>
+                  <Send className="w-3.5 h-3.5 text-white" />
                 </a>
-              );
-            })}
-            <div className="pt-4 mt-2 border-t border-white/[0.08]">
-              <a
-                href="/Shiva_Vishwakarma_Resume.pdf"
-                download="Shiva_Vishwakarma_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-purple-600 to-indigo-600 shadow-[0_0_20px_rgba(147,51,234,0.4)] cursor-pointer"
-              >
-                <span>Download CV</span>
-                <Download className="w-4 h-4" />
-              </a>
+                <a
+                  href="/Shiva_Vishwakarma_Resume.pdf"
+                  download="Shiva_Vishwakarma_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl text-sm font-semibold text-zinc-900 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition-colors cursor-pointer"
+                >
+                  <span>Download CV</span>
+                  <Download className="w-3.5 h-3.5 text-zinc-700" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

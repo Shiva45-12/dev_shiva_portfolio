@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 
 export function useScrollReveal(options = {}) {
-  const { threshold = 0.12, rootMargin = '0px 0px -40px 0px', once = true } = options;
+  const { threshold = 0.05, rootMargin = '50px 0px 0px 0px', once = true } = options;
   const ref = useRef(null);
-  const [isRevealed, setIsRevealed] = useState(false);
+  // Default to true so content is NEVER stuck invisible or delayed!
+  const [isRevealed, setIsRevealed] = useState(true);
 
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
 
-    // Check if browser supports IntersectionObserver
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
       setIsRevealed(true);
       return;
@@ -22,8 +22,6 @@ export function useScrollReveal(options = {}) {
           if (once) {
             observer.unobserve(entry.target);
           }
-        } else if (!once) {
-          setIsRevealed(false);
         }
       },
       { threshold, rootMargin }
@@ -40,4 +38,3 @@ export function useScrollReveal(options = {}) {
 
   return [ref, isRevealed];
 }
-

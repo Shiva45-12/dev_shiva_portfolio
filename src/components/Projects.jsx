@@ -1,76 +1,57 @@
-import React from 'react';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  ShoppingCart,
-  GraduationCap,
-  Zap,
-  Droplet,
-  Users,
-  Briefcase,
-} from 'lucide-react';
+'use client';
+
+import React, { useState } from 'react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import ecommerceImg from '../assets/project-ecommerce.jpg';
 import collegeImg from '../assets/project-college.jpg';
 import evImg from '../assets/project-ev.jpg';
-import pathologyImg from '../assets/project-pathology.jpg';
 import crmImg from '../assets/project-crm.jpg';
+import pathologyImg from '../assets/project-pathology.jpg';
 import consultancyImg from '../assets/project-consultancy.jpg';
 import Reveal from './Reveal';
 
 export default function Projects() {
-  const projects = [
+  const allProjects = [
     {
       id: 1,
-      title: 'E-Commerce Platform',
-      category: 'Online Shopping Solution',
+      title: 'E-Commerce Website',
+      tech: 'React + Node.js',
       image: ecommerceImg,
-      icon: ShoppingCart,
-      iconBg: 'bg-pink-500/25 border-pink-400/40 text-pink-300',
       link: 'https://bookvardi.in/',
     },
     {
       id: 2,
-      title: 'Polytechnic ERP',
-      category: 'College Management SaaS',
+      title: 'College ERP System',
+      tech: 'React + Node.js',
       image: collegeImg,
-      icon: GraduationCap,
-      iconBg: 'bg-white/20 border-white/40 text-white',
       link: 'https://digicampuspro.com/',
     },
     {
       id: 3,
       title: 'Bharat EV Prime',
-      category: 'EV Charging Platform',
+      tech: 'React + Next.js',
       image: evImg,
-      icon: Zap,
-      iconBg: 'bg-purple-500/25 border-purple-400/40 text-purple-300',
       link: 'https://ev-prime-admin-panel.vercel.app/',
     },
     {
       id: 4,
-      title: 'Pathology Management',
-      category: 'Lab Management System',
-      image: pathologyImg,
-      icon: Droplet,
-      iconBg: 'bg-sky-500/25 border-sky-400/40 text-sky-300',
-      link: 'https://laboindia.com/',
+      title: 'CRM Dashboard',
+      tech: 'React + Redux',
+      image: crmImg,
+      link: 'https://chaya-admin-panel.vercel.app/',
     },
     {
       id: 5,
-      title: 'CRM & HRMS',
-      category: 'Business Management',
-      image: crmImg,
-      icon: Users,
-      iconBg: 'bg-violet-500/25 border-violet-400/40 text-violet-300',
-      link: 'https://chaya-admin-panel.vercel.app/',
+      title: 'Pathology Management',
+      tech: 'MERN Stack',
+      image: pathologyImg,
+      link: 'https://laboindia.com/',
     },
     {
       id: 6,
       title: 'KTR Consultants',
-      category: 'Consultancy Website',
+      tech: 'Full Stack',
       image: consultancyImg,
-      icon: Briefcase,
-      iconBg: 'bg-slate-400/25 border-slate-300/40 text-slate-200',
       link: 'http://ktrconsultants.in/',
     },
   ];
@@ -78,130 +59,105 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative bg-[#fcfaff] text-[#0d0726] py-16 sm:py-24 border-t border-purple-100/60 overflow-hidden"
+      className="relative bg-white text-zinc-900 py-16 sm:py-20 lg:py-24 border-t border-slate-200/80 overflow-hidden"
     >
-      {/* Decorative Dot Matrix on Left */}
-      <div
-        className="absolute top-12 left-4 sm:left-10 w-64 h-80 pointer-events-none opacity-40 -z-10"
-        style={{
-          backgroundImage: 'radial-gradient(#c084fc 1.5px, transparent 1.5px)',
-          backgroundSize: '16px 16px',
-        }}
-      ></div>
+      {/* Subtle Ambient Radial Glows */}
+      <div className="absolute top-1/4 left-10 w-[450px] h-[450px] bg-slate-100/70 rounded-full blur-[110px] pointer-events-none -z-10"></div>
+      <div className="absolute bottom-10 right-10 w-[380px] h-[380px] bg-slate-100/50 rounded-full blur-[90px] pointer-events-none -z-10"></div>
 
-      {/* Ambient Radial Lights */}
-      <div className="absolute top-1/3 right-10 w-[450px] h-[450px] bg-purple-200/30 rounded-full blur-[140px] pointer-events-none -z-10 animate-pulse-glow"></div>
-      <div className="absolute bottom-10 left-1/4 w-[400px] h-[400px] bg-indigo-100/35 rounded-full blur-[130px] pointer-events-none -z-10"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
         
-        {/* Banner Card Container */}
-        <div className="relative rounded-3xl sm:rounded-[36px] bg-white/80 border border-purple-100/90 shadow-[0_20px_50px_rgba(15,10,35,0.06)] p-6 sm:p-8 lg:p-10">
+        {/* Main 2-Column Responsive Layout: Left Info & Right Responsive Grid */}
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-8 lg:gap-10 xl:gap-12">
           
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* ============================================================== */}
+          {/* LEFT: SECTION INTRO, HEADING & CTA BUTTON (Sticky on Desktop) */}
+          {/* ============================================================== */}
+          <div className="flex flex-col items-start text-left gap-3.5 sm:gap-4 lg:w-[260px] xl:w-[290px] flex-shrink-0 lg:sticky lg:top-28">
             
-            {/* Left Column: Heading, Bio, Button (Cols 1-4) */}
-            <div className="lg:col-span-4 flex flex-col items-start gap-4 sm:gap-5 text-left">
-              
-              {/* Pill Tag */}
-              <Reveal animation="fade-up" delay={50}>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100/80 border border-purple-200/90 shadow-sm">
-                  <span className="w-2.5 h-2.5 rounded-full bg-purple-600 shadow-[0_0_8px_rgba(147,51,234,0.6)]"></span>
-                  <span className="text-xs sm:text-sm font-bold text-purple-900 tracking-wide">
-                    My Projects
-                  </span>
-                </div>
-              </Reveal>
+            {/* Tagline Accent Dash */}
+            <Reveal animation="fade-up" delay={50}>
+              <div className="w-8 h-[2px] bg-zinc-900 rounded-full mb-1"></div>
+            </Reveal>
 
-              {/* Title */}
-              <Reveal animation="fade-up" delay={150}>
-                <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-extrabold text-[#0d0726] tracking-tight leading-[1.12]">
-                  Featured Projects
-                </h2>
-              </Reveal>
+            {/* Main Section Heading */}
+            <Reveal animation="fade-up" delay={100}>
+              <h2 className="text-3xl sm:text-4xl lg:text-[42px] xl:text-[46px] font-black text-black tracking-tight leading-tight">
+                My Projects
+              </h2>
+            </Reveal>
 
-              {/* Description */}
-              <Reveal animation="fade-up" delay={250}>
-                <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-normal max-w-sm">
-                  A collection of my best work showcasing skills and creativity.
-                </p>
-              </Reveal>
+            {/* Subtitle Paragraph */}
+            <Reveal animation="fade-up" delay={150}>
+              <p className="text-xs sm:text-sm lg:text-[14px] text-zinc-600 leading-relaxed font-normal max-w-[260px]">
+                A collection of some of my recent work.
+              </p>
+            </Reveal>
 
-              {/* View All Projects Button */}
-              <Reveal animation="fade-up" delay={350} className="pt-2 sm:pt-3">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-3 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-semibold text-white purple-gradient-btn group shadow-[0_10px_25px_rgba(147,51,234,0.35)]"
+            {/* CTA Button */}
+            <Reveal animation="fade-up" delay={200} className="pt-1 sm:pt-2">
+              <a
+                href="https://github.com/Shiva45-12"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-black hover:bg-zinc-800 shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer group"
+              >
+                <span>View All Projects</span>
+                <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
+              </a>
+            </Reveal>
+
+          </div>
+
+          {/* ============================================================== */}
+          {/* RIGHT: PROPER CLEAN RESPONSIVE PROJECTS GRID (No Horizontal Marquee) */}
+          {/* ============================================================== */}
+          <div className="flex-1 w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+              {allProjects.map((project, index) => (
+                <Reveal
+                  key={project.id}
+                  animation="fade-up"
+                  delay={Math.min(index * 60, 360)}
                 >
-                  <span>View All Projects</span>
-                  <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
-                </a>
-              </Reveal>
-
-            </div>
-
-            {/* Right Column: 6 Project Cards Grid (2 rows x 3 cols on desktop) (Cols 5-12) */}
-            <div className="lg:col-span-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-                {projects.map((project, index) => (
-                  <Reveal
-                    key={project.id}
-                    animation="zoom-in"
-                    delay={Math.min(index * 90, 500)}
-                    duration={700}
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Open ${project.title} (${project.link})`}
+                    className="group relative w-full rounded-[24px] sm:rounded-[28px] bg-white border border-slate-200/90 shadow-[0_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0_14px_35px_rgba(0,0,0,0.12)] hover:border-slate-300 p-3.5 sm:p-4 flex flex-col justify-between gap-3.5 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer select-none"
                   >
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={`Visit ${project.title} (${project.link})`}
-                      className="group relative block rounded-2xl sm:rounded-3xl overflow-hidden shadow-[0_10px_25px_rgba(15,10,35,0.08)] hover:shadow-[0_20px_45px_rgba(147,51,234,0.25)] border border-purple-100/80 hover:border-purple-300/80 transition-all duration-300 hover:-translate-y-2 cursor-pointer bg-gray-900"
-                    >
-                      {/* Project Preview Image (High-Res 16:9 Aspect) */}
-                      <div className="relative w-full h-44 sm:h-48 lg:h-52 overflow-hidden">
-                        <img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-108"
-                        />
+                    {/* Thumbnail Image Container */}
+                    <div className="w-full aspect-[16/10] sm:aspect-[16/9.5] rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 relative">
+                      <img
+                        src={project.image?.src || project.image}
+                        alt={project.title}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-106"
+                      />
+                    </div>
 
-                        {/* Ambient Image Gradient Overlay */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none"></div>
-
-                        {/* Glassmorphic Overlay Bar at Bottom */}
-                        <div className="absolute inset-x-0 bottom-0 p-3.5 sm:p-4 bg-black/60 backdrop-blur-md border-t border-white/10 flex items-center justify-between gap-2.5 transition-colors group-hover:bg-black/80">
-                          
-                          {/* Left: Icon & Text */}
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <div
-                              className={`w-8 h-8 sm:w-9 sm:h-9 rounded-xl border flex items-center justify-center flex-shrink-0 shadow-md ${project.iconBg} transition-transform duration-300 group-hover:scale-110`}
-                            >
-                              <project.icon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
-                            </div>
-                            <div className="truncate text-left">
-                              <h3 className="font-extrabold text-xs sm:text-sm text-white truncate leading-tight group-hover:text-purple-300 transition-colors">
-                                {project.title}
-                              </h3>
-                              <p className="text-[10px] sm:text-xs text-gray-300/85 font-medium truncate mt-0.5">
-                                {project.category}
-                              </p>
-                            </div>
-                          </div>
-
-                          {/* Right: Interactive Arrow Button */}
-                          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center flex-shrink-0 text-white group-hover:bg-purple-600 group-hover:border-purple-400 group-hover:scale-110 transition-all duration-300 shadow-sm">
-                            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          </div>
-
-                        </div>
-
+                    {/* Bottom Info Bar */}
+                    <div className="flex items-center justify-between gap-3 px-1 pt-0.5">
+                      <div className="truncate text-left min-w-0">
+                        <h3 className="text-sm sm:text-base font-bold text-zinc-900 group-hover:text-black tracking-tight truncate leading-snug">
+                          {project.title}
+                        </h3>
+                        <p className="text-xs text-zinc-500 font-medium truncate mt-0.5">
+                          {project.tech}
+                        </p>
                       </div>
-                    </a>
-                  </Reveal>
-                ))}
-              </div>
-            </div>
 
+                      {/* Circular Action Arrow */}
+                      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-slate-200 bg-white flex items-center justify-center text-zinc-800 shadow-xs group-hover:bg-black group-hover:text-white group-hover:border-black transition-all duration-300 shrink-0">
+                        <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                      </div>
+                    </div>
+                  </a>
+                </Reveal>
+              ))}
+            </div>
           </div>
 
         </div>

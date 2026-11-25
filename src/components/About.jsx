@@ -1,108 +1,236 @@
+'use client';
+
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Briefcase,
+  User,
+  Award,
+  MapPin,
+  Mail,
+  Globe,
+} from 'lucide-react';
 import shivaImg from '../assets/shiva.png';
 import Reveal from './Reveal';
 
 export default function About() {
+  const personalInfo = [
+    {
+      icon: User,
+      label: 'Name',
+      value: 'Shiva Vishwakarma',
+    },
+    {
+      icon: Award,
+      label: 'Experience',
+      value: '1.5+ Years',
+    },
+    {
+      icon: MapPin,
+      label: 'Location',
+      value: 'Lucknow, Uttar Pradesh',
+    },
+    {
+      icon: Mail,
+      label: 'Email',
+      value: 'sv575014@gmail.com',
+      isLink: true,
+      href: 'mailto:sv575014@gmail.com',
+    },
+    {
+      icon: Globe,
+      label: 'Languages',
+      value: 'Hindi, English',
+    },
+  ];
+
+  const interests = [
+    'Web Development',
+    'Software Development',
+    'App Development',
+    'Tech Innovation',
+    'Problem Solving',
+    'Learning New Technologies',
+  ];
+
   return (
-    <section id="about" className="relative bg-[#fcfaff] text-[#0d0726] pt-16 sm:pt-20 pb-20 sm:pb-28 overflow-hidden">
-      
-      {/* Top Wave: Smooth transition curve from Dark Hero to Light Surface */}
-      <div className="absolute top-0 inset-x-0 w-full overflow-hidden leading-none pointer-events-none -translate-y-[98%]">
-        <svg
-          viewBox="0 0 1440 90"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-12 sm:h-20 lg:h-24 object-fill"
-          preserveAspectRatio="none"
-        >
-          <path
-            d="M0,0 C420,95 1020,95 1440,0 L1440,90 L0,90 Z"
-            fill="#fcfaff"
-          />
-        </svg>
-      </div>
+    <section
+      id="about"
+      className="relative bg-white text-zinc-900 py-16 sm:py-20 lg:py-24 border-t border-slate-200/80 overflow-hidden"
+    >
+      {/* Subtle Ambient Light Gradients */}
+      <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-slate-100/60 rounded-full blur-[100px] pointer-events-none -z-10"></div>
+      <div className="absolute bottom-0 left-10 w-[350px] h-[350px] bg-slate-100/50 rounded-full blur-[90px] pointer-events-none -z-10"></div>
 
-      {/* Subtle Purple Ambient Lighting in Background */}
-      <div className="absolute top-1/4 right-0 w-[450px] h-[450px] bg-purple-200/40 rounded-full blur-[130px] pointer-events-none -z-10 animate-pulse-glow"></div>
-      <div className="absolute bottom-10 left-0 w-[350px] h-[350px] bg-indigo-100/50 rounded-full blur-[120px] pointer-events-none -z-10"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
+        
+        {/* Main 4-Column Responsive Layout matching reference screenshot */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center">
           
-          {/* Left Column: Shiva Portrait Card with Purple Glow & Signature */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-start order-1 lg:order-1">
-            <Reveal animation="zoom-in" duration={800} className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[420px]">
-              <div className="relative w-full aspect-[4/5] rounded-[36px] sm:rounded-[44px] p-2.5 sm:p-3.5 bg-gradient-to-br from-purple-200/80 via-purple-100/50 to-white/90 shadow-[0_25px_50px_rgba(147,51,234,0.14)] border border-purple-200/70 overflow-hidden flex items-end justify-center group">
+          {/* ============================================================== */}
+          {/* 1. PHOTO CARD WITH EXPERIENCE BADGE (Cols 1-3 on desktop) */}
+          {/* ============================================================== */}
+          <div className="lg:col-span-3 flex justify-center lg:justify-start">
+            <Reveal animation="zoom-in" duration={700} className="w-full max-w-[280px] sm:max-w-[300px]">
+              <div className="relative w-full aspect-[4/5] rounded-[32px] sm:rounded-[36px] bg-gradient-to-br from-slate-100 via-slate-100/90 to-slate-200/70 border border-slate-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.06)] overflow-hidden flex items-end justify-center group">
                 
-                {/* Inner Decorative Background Curves */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-purple-400/20 via-purple-200/30 to-white/60 -z-10"></div>
-                <div className="absolute -top-12 -right-12 w-48 h-48 bg-purple-300/30 rounded-full blur-2xl -z-10"></div>
-                <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-purple-300/25 to-transparent -z-10"></div>
+                {/* 3D Geometric Faceted Cube Graphic in Backdrop */}
+                <div className="absolute inset-x-6 top-8 bottom-12 flex items-center justify-center opacity-40 pointer-events-none -z-0">
+                  <svg className="w-full h-full text-slate-300 fill-current" viewBox="0 0 100 100">
+                    <polygon points="50,5 95,28 95,72 50,95 5,72 5,28" opacity="0.4" />
+                    <polygon points="50,5 95,28 50,50 5,28" opacity="0.6" />
+                    <polygon points="5,28 50,50 50,95 5,72" opacity="0.3" />
+                    <polygon points="95,28 50,50 50,95 95,72" opacity="0.5" />
+                  </svg>
+                </div>
 
-                {/* Real Photo of Shiva */}
-                <div className="relative z-10 w-full h-full flex items-end justify-center overflow-hidden rounded-b-[28px] sm:rounded-b-[36px]">
+                {/* Real Photo Cutout of Shiva */}
+                <div className="relative z-10 w-full h-full flex items-end justify-center overflow-hidden">
                   <img
-                    src={shivaImg}
+                    src={shivaImg?.src || shivaImg}
                     alt="Shiva Vishwakarma"
-                    className="w-auto h-[95%] sm:h-[97%] object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.25)] transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="w-auto h-[95%] object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.18)] transition-transform duration-700 group-hover:scale-[1.02]"
                   />
                 </div>
 
-                {/* Signature Badge: "Shiva V." at bottom right */}
-                <div className="absolute right-3 sm:right-5 bottom-3 sm:bottom-4 z-20 px-4 sm:px-5 py-1.5 sm:py-2 rounded-2xl bg-white/80 backdrop-blur-md border border-white/90 shadow-[0_6px_20px_rgba(0,0,0,0.08)] flex items-center justify-center transition-transform duration-300 hover:scale-105">
-                  <span className="font-handwriting text-2xl sm:text-3xl font-bold text-gray-800 tracking-wider">
-                    Shiva V.
-                  </span>
+                {/* Floating Experience Badge (Bottom Right) */}
+                <div className="absolute right-2.5 sm:right-3.5 bottom-3 sm:bottom-4 z-20 px-3.5 py-2 rounded-2xl bg-black text-white shadow-xl border border-zinc-800 flex flex-col items-start select-none transition-transform duration-300 hover:scale-105">
+                  <div className="flex items-center gap-1.5 text-xs font-black tracking-tight">
+                    <Briefcase className="w-3.5 h-3.5 text-white" />
+                    <span>1.5+</span>
+                  </div>
+                  <p className="text-[10px] text-zinc-300 font-medium whitespace-nowrap mt-0.5">
+                    Years Experience
+                  </p>
                 </div>
 
               </div>
             </Reveal>
           </div>
 
-          {/* Right Column: Text & Content */}
-          <div className="lg:col-span-7 flex flex-col items-start gap-5 sm:gap-6 text-left order-2 lg:order-2">
+          {/* ============================================================== */}
+          {/* 2. "WHO AM I?" TEXT CONTENT & CTA (Cols 4-6 on desktop) */}
+          {/* ============================================================== */}
+          <div className="lg:col-span-3 flex flex-col items-start text-left gap-3.5 sm:gap-4">
             
-            {/* Pill Tag */}
+            {/* Tagline with accent line */}
             <Reveal animation="fade-up" delay={100}>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100/80 border border-purple-200/90 shadow-sm">
-                <span className="w-2.5 h-2.5 rounded-full bg-purple-600 shadow-[0_0_8px_rgba(147,51,234,0.6)]"></span>
-                <span className="text-xs sm:text-sm font-bold text-purple-900 tracking-wide">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-[2px] bg-zinc-900 rounded-full"></div>
+                <span className="text-xs sm:text-sm font-bold text-zinc-900 tracking-wide">
                   About Me
                 </span>
               </div>
             </Reveal>
 
-            {/* Main Heading */}
-            <Reveal animation="fade-up" delay={200}>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-extrabold text-[#0d0726] tracking-tight leading-[1.15]">
-                Passionate Developer <br className="hidden sm:inline" />
-                & Problem Solver
+            {/* Main Section Heading */}
+            <Reveal animation="fade-up" delay={150}>
+              <h2 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[42px] font-black text-black tracking-tight leading-[1.12]">
+                Who Am I ?
               </h2>
             </Reveal>
 
-            {/* Paragraph Text */}
-            <Reveal animation="fade-up" delay={300}>
-              <p className="text-base sm:text-lg text-gray-700 leading-relaxed font-normal max-w-xl">
-                I'm <strong className="font-bold text-gray-900">Shiva Vishwakarma</strong>, a MERN Stack Developer with{' '}
-                <strong className="font-bold text-gray-900">1.5+ years of experience</strong> in building scalable web applications. I love turning ideas into real products and constantly learning new technologies.
+            {/* Description Paragraph */}
+            <Reveal animation="fade-up" delay={200}>
+              <p className="text-xs sm:text-sm lg:text-[14px] text-zinc-600 leading-relaxed font-normal">
+                I am a passionate Software Developer with 1.5+ years of experience in MERN Stack and modern technologies. I love to build scalable web applications and solve real-world problems with innovative solutions.
               </p>
             </Reveal>
 
-            {/* Learn More Button */}
-            <Reveal animation="fade-up" delay={400} className="pt-2 sm:pt-4">
+            {/* CTA Button */}
+            <Reveal animation="fade-up" delay={250} className="pt-1">
               <a
                 href="#skills"
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-sm sm:text-base font-semibold text-white purple-gradient-btn group shadow-[0_10px_25px_rgba(147,51,234,0.35)]"
+                className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-black hover:bg-zinc-800 shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer group"
               >
-                <span>Learn More</span>
-                <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
+                <span>Know More About Me</span>
+                <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
               </a>
             </Reveal>
 
           </div>
 
+          {/* ============================================================== */}
+          {/* 3. PERSONAL DETAILS LIST (Cols 7-9 on desktop) */}
+          {/* ============================================================== */}
+          <div className="lg:col-span-3 flex flex-col justify-center items-start text-left gap-3.5 sm:gap-4 lg:border-l lg:border-slate-200/80 lg:pl-5 xl:pl-6">
+            <Reveal animation="fade-up" delay={200} className="w-full space-y-3.5 sm:space-y-4">
+              {personalInfo.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.label} className="flex items-center gap-3">
+                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.06)] border border-slate-200/80 flex items-center justify-center text-zinc-800 flex-shrink-0 transition-transform duration-200 hover:scale-105">
+                      <Icon className="w-4 h-4 text-zinc-800" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-[10px] sm:text-[11px] text-zinc-400 font-bold uppercase tracking-wider leading-none">
+                        {item.label}
+                      </p>
+                      {item.isLink ? (
+                        <a
+                          href={item.href}
+                          className="text-xs sm:text-sm font-bold text-zinc-900 hover:text-black mt-1 block leading-snug whitespace-normal break-all hover:underline"
+                        >
+                          {item.value}
+                        </a>
+                      ) : (
+                        <p className="text-xs sm:text-sm font-bold text-zinc-900 mt-1 leading-snug whitespace-normal">
+                          {item.value}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </Reveal>
+          </div>
+
+          {/* ============================================================== */}
+          {/* 4. "MY INTERESTS" FROSTED CARD (Cols 10-12 on desktop) */}
+          {/* ============================================================== */}
+          <div className="lg:col-span-3 flex justify-center lg:justify-end">
+            <Reveal animation="zoom-in" delay={300} duration={700} className="w-full max-w-[320px]">
+              <div className="rounded-[32px] bg-white/95 shadow-[0_10px_35px_rgba(0,0,0,0.06)] border border-slate-200/80 p-5 sm:p-6 flex flex-col gap-4 text-left backdrop-blur-md">
+                
+                {/* Card Header with </> Code Bracket */}
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-base sm:text-lg font-extrabold text-zinc-950 tracking-tight leading-none">
+                      My Interests
+                    </h3>
+                    <div className="w-8 h-[2px] bg-zinc-900 mt-1.5 rounded-full"></div>
+                  </div>
+                  <div className="text-xl sm:text-2xl font-mono font-black text-zinc-950 tracking-tighter select-none">
+                    &lt;/&gt;
+                  </div>
+                </div>
+
+                {/* 5 Interest Pills with target circle icons */}
+                <div className="flex flex-col gap-2 pt-1">
+                  {interests.map((interest) => (
+                    <div
+                      key={interest}
+                      className="flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-slate-50 hover:bg-slate-100/90 border border-slate-200/70 text-xs sm:text-[13px] font-medium text-zinc-800 shadow-[0_1px_3px_rgba(0,0,0,0.02)] transition-all duration-200 hover:scale-[1.02] cursor-default"
+                    >
+                      {/* Double ring target circle icon */}
+                      <svg
+                        className="w-3.5 h-3.5 text-zinc-500 fill-none stroke-current stroke-2 flex-shrink-0"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle cx="12" cy="12" r="10" />
+                        <circle cx="12" cy="12" r="4" fill="currentColor" />
+                      </svg>
+                      <span className="truncate">{interest}</span>
+                    </div>
+                  ))}
+                </div>
+
+              </div>
+            </Reveal>
+          </div>
+
         </div>
+
       </div>
     </section>
   );
