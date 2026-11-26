@@ -7,12 +7,31 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [cvDownloadUrl, setCvDownloadUrl] = useState('/Shiva_Vishwakarma_Resume.pdf');
+
+  useEffect(() => {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
+    fetch(`${API_URL}/cv`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.success && d.data) {
+          if (d.data.cloudinaryUrl) {
+            setCvDownloadUrl(d.data.cloudinaryUrl);
+          } else if (d.data.fileUrl) {
+            const base = API_URL.replace('/api', '');
+            setCvDownloadUrl(`${base}${d.data.fileUrl}`);
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const navLinks = [
     { name: 'Home', href: '#home', hasIcon: true },
     { name: 'About', href: '#about' },
     { name: 'Skills', href: '#skills' },
     { name: 'Projects', href: '#projects' },
+    { name: 'Reviews', href: '#testimonials' },
     { name: 'Experience', href: '#experience' },
     { name: 'Education', href: '#education' },
     { name: 'Contact', href: '#contact' },
@@ -22,7 +41,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
 
-      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'contact'];
+      const sections = ['home', 'about', 'skills', 'projects', 'testimonials', 'experience', 'education', 'contact'];
       const scrollPos = window.scrollY + 180;
 
       for (let i = sections.length - 1; i >= 0; i--) {
@@ -69,12 +88,13 @@ export default function Navbar() {
           {/* ============================================================== */}
           <nav className="hidden lg:flex items-center rounded-full bg-white/95 shadow-[0_2px_18px_rgba(0,0,0,0.07)] border border-slate-200/80 p-1 gap-1 select-none backdrop-blur-md">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.name.toLowerCase();
+              const linkId = link.href.replace('#', '');
+              const isActive = activeSection === linkId || activeSection === link.name.toLowerCase();
               return (
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={() => setActiveSection(link.name.toLowerCase())}
+                  onClick={() => setActiveSection(linkId)}
                   className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition-all duration-300 cursor-pointer ${
                     isActive
                       ? 'bg-black text-white font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.25)]'
@@ -137,13 +157,14 @@ export default function Navbar() {
           <div className="rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200 shadow-2xl p-4 text-left transition-all duration-300">
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => {
-                const isActive = activeSection === link.name.toLowerCase();
+                const linkId = link.href.replace('#', '');
+                const isActive = activeSection === linkId || activeSection === link.name.toLowerCase();
                 return (
                   <a
                     key={link.name}
                     href={link.href}
                     onClick={() => {
-                      setActiveSection(link.name.toLowerCase());
+                      setActiveSection(linkId);
                       setIsOpen(false);
                     }}
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
@@ -173,7 +194,7 @@ export default function Navbar() {
                   <Send className="w-3.5 h-3.5 text-white" />
                 </a>
                 <a
-                  href="/Shiva_Vishwakarma_Resume.pdf"
+                  href={cvDownloadUrl}
                   download="Shiva_Vishwakarma_Resume.pdf"
                   target="_blank"
                   rel="noopener noreferrer"

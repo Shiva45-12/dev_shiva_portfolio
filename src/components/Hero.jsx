@@ -6,6 +6,25 @@ import shivaImg from '../assets/shiva.png';
 import heroLightBg from '../assets/hero-light-bg.jpg';
 
 export default function Hero() {
+  const [cvDownloadUrl, setCvDownloadUrl] = React.useState('/Shiva_Vishwakarma_Resume.pdf');
+
+  React.useEffect(() => {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
+    fetch(`${API_URL}/cv`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (d?.success && d.data) {
+          if (d.data.cloudinaryUrl) {
+            setCvDownloadUrl(d.data.cloudinaryUrl);
+          } else if (d.data.fileUrl) {
+            const base = API_URL.replace('/api', '');
+            setCvDownloadUrl(`${base}${d.data.fileUrl}`);
+          }
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   const socials = [
     {
       name: 'GitHub',
@@ -155,7 +174,7 @@ export default function Hero() {
               </a>
 
               <a
-                href="/Shiva_Vishwakarma_Resume.pdf"
+                href={cvDownloadUrl}
                 download="Shiva_Vishwakarma_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"

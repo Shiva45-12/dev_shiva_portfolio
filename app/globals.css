@@ -203,6 +203,15 @@
 }
 
 /* Continuous Infinite Marquee */
+@keyframes marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 @keyframes marqueeScroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -215,7 +224,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 30s linear infinite;
+  animation: marquee 35s linear infinite;
   will-change: transform;
 }
 
