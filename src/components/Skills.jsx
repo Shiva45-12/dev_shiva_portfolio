@@ -57,12 +57,15 @@ import { ArrowRight } from 'lucide-react';
 import Reveal from './Reveal';
 
 // Dynamic Skills Component
-export default function Skills() {
-  const [skillsList, setSkillsList] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+export default function Skills({ initialSkills }) {
+  const hasInitialSkills = Array.isArray(initialSkills);
+  const [skillsList, setSkillsList] = useState(initialSkills || []);
+  const [isLoading, setIsLoading] = useState(!hasInitialSkills);
 
   // Fetch dynamic skills from Backend MongoDB API
   useEffect(() => {
+    if (hasInitialSkills) return;
+
     const fetchSkills = async () => {
       setIsLoading(true);
       const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
@@ -93,7 +96,7 @@ export default function Skills() {
     };
 
     fetchSkills();
-  }, []);
+  }, [hasInitialSkills]);
 
   // Universal Skill Icon Renderer
   const renderSkillIcon = (skill) => {
@@ -284,6 +287,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
+      aria-labelledby="skills-heading"
       className="relative bg-white text-zinc-900 py-16 sm:py-20 lg:py-24 border-t border-slate-200/80 overflow-hidden"
     >
       {/* Subtle Ambient Radial Light */}
@@ -309,15 +313,18 @@ export default function Skills() {
 
             {/* Main Section Heading */}
             <Reveal animation="fade-up" delay={150}>
-              <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-black text-black tracking-tight leading-tight">
-                My Technical Skills & Technologies
+              <h2
+                id="skills-heading"
+                className="text-3xl sm:text-4xl lg:text-[40px] xl:text-[44px] font-black text-black tracking-tight leading-tight"
+              >
+                Skills &amp; Technologies
               </h2>
             </Reveal>
 
             {/* Subtitle Paragraph */}
             <Reveal animation="fade-up" delay={200}>
-              <p className="text-xs sm:text-sm lg:text-[14px] text-zinc-600 leading-relaxed font-normal max-w-[260px]">
-                I work with technologies like React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, NestJS and Flutter to build responsive web applications, full-stack solutions and cross-platform mobile apps.
+              <p className="text-sm sm:text-base lg:text-[15px] text-zinc-600 leading-relaxed font-normal max-w-[280px]">
+                My toolkit includes React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, NestJS, and Flutter for full-stack web development and cross-platform mobile apps.
               </p>
             </Reveal>
 
@@ -339,7 +346,7 @@ export default function Skills() {
           <div className="flex-1 w-full">
             {isLoading ? (
               // Loading Skeleton
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-3.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
                 {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => (
                   <div
                     key={n}
@@ -360,30 +367,35 @@ export default function Skills() {
               </div>
             ) : (
               // Live Dynamic Skills
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3 sm:gap-3.5">
+              <ul
+                aria-label="Technical skills and technologies"
+                className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"
+              >
                 {skillsList.map((skill, index) => {
                   return (
-                    <Reveal
-                      key={skill._id || skill.id || skill.name}
-                      animation="zoom-in"
-                      delay={Math.min(index * 35, 450)}
-                      duration={500}
-                    >
-                      <div className="group relative rounded-2xl bg-white border border-slate-200/90 shadow-[0_3px_14px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_25px_rgba(0,0,0,0.08)] hover:border-slate-300 px-3.5 py-3 sm:py-3.5 flex items-center gap-3 transition-all duration-300 hover:-translate-y-1 cursor-default select-none">
-                        {/* Tech Icon Container */}
-                        <div className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110">
-                          {renderSkillIcon(skill)}
+                    <li key={skill._id || skill.id || skill.name} className="min-w-0">
+                      <Reveal
+                        animation="zoom-in"
+                        delay={Math.min(index * 35, 450)}
+                        duration={500}
+                        className="h-full"
+                      >
+                        <div className="group relative h-full min-h-[68px] rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-[0_3px_14px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_25px_rgba(0,0,0,0.08)] hover:border-slate-300 px-3 sm:px-4 py-3 flex items-center gap-2.5 sm:gap-3 transition-all duration-300 hover:-translate-y-1 cursor-default select-none">
+                          <div
+                            aria-hidden="true"
+                            className="w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
+                          >
+                            {renderSkillIcon(skill)}
+                          </div>
+                          <span className="min-w-0 text-[13px] sm:text-sm font-bold leading-tight text-zinc-900 group-hover:text-black tracking-tight break-words">
+                            {skill.name}
+                          </span>
                         </div>
-
-                        {/* Skill Name */}
-                        <p className="text-xs sm:text-[13px] font-bold text-zinc-900 group-hover:text-black tracking-tight truncate">
-  {skill.name}
-</p>
-                      </div>
-                    </Reveal>
+                      </Reveal>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             )}
           </div>
         </div>

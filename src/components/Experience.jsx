@@ -1,8 +1,4 @@
-'use client';
-
-import React from 'react';
-import { ArrowRight, Check } from 'lucide-react';
-import Reveal from './Reveal';
+import { ArrowRight, Briefcase, CalendarDays, Check, GraduationCap, MapPin } from 'lucide-react';
 
 export default function Experience() {
   const experienceList = [
@@ -50,209 +46,176 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative bg-white text-zinc-900 py-16 sm:py-20 lg:py-24 border-t border-slate-200/80 overflow-hidden"
+      aria-labelledby="career-heading"
+      className="border-t border-slate-200/80 bg-slate-50/70 py-16 text-zinc-900 sm:py-20 lg:py-24"
     >
-      {/* Ambient background glows */}
-      <div className="absolute top-1/3 left-10 w-[450px] h-[450px] bg-slate-100/60 rounded-full blur-[110px] pointer-events-none -z-10"></div>
-      <div className="absolute bottom-10 right-10 w-[380px] h-[380px] bg-slate-100/50 rounded-full blur-[90px] pointer-events-none -z-10"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 relative z-10">
-        
-        {/* Main 2-Column Responsive Layout: Work Experience (Left) & Education (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-12 xl:gap-16 items-start">
-          
-          {/* ============================================================== */}
-          {/* LEFT COLUMN: WORK EXPERIENCE */}
-          {/* ============================================================== */}
-          <div className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8 lg:gap-7 xl:gap-9">
-            
-            {/* Left Sub-column: Heading, Subtitle & Button */}
-            <div className="flex flex-col items-start text-left sm:w-[170px] lg:w-[185px] xl:w-[200px] shrink-0">
-              <Reveal animation="fade-up" delay={100}>
-                <div className="w-8 h-[2px] bg-zinc-900 rounded-full mb-3"></div>
-              </Reveal>
-
-              <Reveal animation="fade-up" delay={150}>
-                <h2 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[42px] font-black text-black tracking-tight leading-tight">
-                  Work Experience
-                </h2>
-              </Reveal>
-
-              <Reveal animation="fade-up" delay={200}>
-                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal mt-2.5 max-w-[210px]">
-                  My professional journey so far.
-                </p>
-              </Reveal>
-
-              <Reveal animation="fade-up" delay={250} className="mt-5 sm:mt-6">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-black hover:bg-zinc-800 shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer group"
-                >
-                  <span>View Details</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
-                </a>
-              </Reveal>
-            </div>
-
-            {/* Right Sub-column: Timeline */}
-            <div className="flex-1 w-full">
-              <div className="relative pl-7 space-y-7 sm:space-y-8">
-                
-                {/* Vertical Timeline Line */}
-                <div className="absolute left-[5.5px] top-2 bottom-2 w-[1.5px] bg-slate-200"></div>
-
-                {experienceList.map((item, idx) => (
-                  <Reveal
-                    key={item.title}
-                    animation="fade-up"
-                    delay={200 + idx * 100}
-                  >
-                    <div className="relative group">
-                      
-                      {/* Black Timeline Dot with White Ring */}
-                      <div className="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-black ring-4 ring-white shadow-xs group-hover:scale-125 transition-transform duration-300"></div>
-
-                      {/* Header with Title and Period Badge */}
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-sm sm:text-[15px] font-bold text-zinc-900 group-hover:text-black leading-snug">
-                          {item.title}
-                        </h3>
-                        <span className="px-3 py-0.5 sm:py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap shrink-0 shadow-2xs">
-                          {item.period}
-                        </span>
-                      </div>
-
-                      {/* Company & Location */}
-                      <p className="text-xs sm:text-[13px] font-medium text-zinc-800 mt-1">
-                        {item.company}
-                      </p>
-                      {item.location && (
-                        <p className="text-xs text-zinc-500 font-normal mt-0.5">
-                          {item.location}
-                        </p>
-                      )}
-
-                      {/* Description */}
-                      {item.description && (
-                        <p className="text-xs text-zinc-600 font-normal mt-1.5">
-                          {item.description}
-                        </p>
-                      )}
-
-                      {/* Bullets with Checkmarks */}
-                      {item.bullets && (
-                        <div className="mt-2.5 space-y-1.5 text-xs text-zinc-700">
-                          {item.bullets.map((bullet, bIdx) => (
-                            <div key={bIdx} className="flex items-center gap-2">
-                              <Check className="w-3.5 h-3.5 text-zinc-900 stroke-[2.5] shrink-0" />
-                              <span>{bullet}</span>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-
-                    </div>
-                  </Reveal>
-                ))}
-
-              </div>
-            </div>
-
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header className="mb-9 flex flex-col gap-6 sm:mb-11 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-3xl">
+            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-700">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-zinc-900" />
+              Career &amp; education
+            </p>
+            <h2
+              id="career-heading"
+              className="text-3xl font-black leading-tight tracking-tight text-black sm:text-4xl lg:text-5xl"
+            >
+              Professional Experience &amp; Education
+            </h2>
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
+              Explore my work experience, technical training, and academic qualifications.
+            </p>
           </div>
 
-          {/* ============================================================== */}
-          {/* RIGHT COLUMN: EDUCATION */}
-          {/* ============================================================== */}
-          <div
-            id="education"
-            className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8 lg:gap-7 xl:gap-9 scroll-mt-28"
+          <a
+            href="#contact"
+            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-zinc-900 px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(0,0,0,0.14)] transition hover:-translate-y-0.5 hover:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
           >
-            
-            {/* Left Sub-column: Heading, Subtitle & Button */}
-            <div className="flex flex-col items-start text-left sm:w-[170px] lg:w-[185px] xl:w-[200px] shrink-0">
-              <Reveal animation="fade-up" delay={100}>
-                <div className="w-8 h-[2px] bg-zinc-900 rounded-full mb-3"></div>
-              </Reveal>
+            Let&apos;s connect
+            <ArrowRight aria-hidden="true" className="h-4 w-4" />
+          </a>
+        </header>
 
-              <Reveal animation="fade-up" delay={150}>
-                <h2 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[42px] font-black text-black tracking-tight leading-tight">
-                  Education
-                </h2>
-              </Reveal>
-
-              <Reveal animation="fade-up" delay={200}>
-                <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal mt-2.5 max-w-[210px]">
-                  My academic journey and qualifications.
-                </p>
-              </Reveal>
-
-              <Reveal animation="fade-up" delay={250} className="mt-5 sm:mt-6">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-2.5 sm:py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-black hover:bg-zinc-800 shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer group"
+        <div className="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
+          <section
+            aria-labelledby="work-experience-heading"
+            className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.045)] sm:p-7 lg:p-8"
+          >
+            <header className="mb-7 flex items-center gap-4 border-b border-slate-100 pb-5">
+              <span
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-zinc-900 text-white"
+              >
+                <Briefcase className="h-5 w-5" />
+              </span>
+              <div>
+                <h3
+                  id="work-experience-heading"
+                  className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl"
                 >
-                  <span>View Details</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
-                </a>
-              </Reveal>
-            </div>
-
-            {/* Right Sub-column: Timeline */}
-            <div className="flex-1 w-full">
-              <div className="relative pl-7 space-y-6 sm:space-y-6.5">
-                
-                {/* Vertical Timeline Line */}
-                <div className="absolute left-[5.5px] top-2 bottom-2 w-[1.5px] bg-slate-200"></div>
-
-                {educationList.map((item, idx) => (
-                  <Reveal
-                    key={item.title}
-                    animation="fade-up"
-                    delay={200 + idx * 80}
-                  >
-                    <div className="relative group">
-                      
-                      {/* Black Timeline Dot with White Ring */}
-                      <div className="absolute -left-[27px] top-1.5 w-3 h-3 rounded-full bg-black ring-4 ring-white shadow-xs group-hover:scale-125 transition-transform duration-300"></div>
-
-                      {/* Header with Title and Percentage/Semester Badge */}
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-sm sm:text-[15px] font-bold text-zinc-900 group-hover:text-black leading-snug">
-                          {item.title}
-                        </h3>
-                        {item.badge && (
-                          <span className="px-3 py-0.5 sm:py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 whitespace-nowrap shrink-0 shadow-2xs">
-                            {item.badge}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Institution */}
-                      {item.institution && (
-                        <p className="text-xs text-zinc-600 font-medium mt-0.5">
-                          {item.institution}
-                        </p>
-                      )}
-
-                      {/* Status */}
-                      {item.status && (
-                        <p className="text-xs text-zinc-500 font-normal mt-0.5">
-                          {item.status}
-                        </p>
-                      )}
-
-                    </div>
-                  </Reveal>
-                ))}
-
+                  Work Experience
+                </h3>
+                <p className="mt-1 text-sm text-slate-500">Professional roles and training</p>
               </div>
-            </div>
+            </header>
 
-          </div>
+            <ol aria-label="Professional experience timeline" className="space-y-0">
+              {experienceList.map((item) => (
+                <li
+                  key={`${item.title}-${item.period}`}
+                  className="relative ml-[5px] border-l border-slate-200 pb-8 pl-6 last:border-transparent last:pb-0"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[7px] top-1.5 z-10 h-3 w-3 rounded-full bg-zinc-900 ring-4 ring-white"
+                  />
+                  <article>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                      <h4 className="text-base font-bold leading-snug text-zinc-900 sm:text-[17px]">
+                        {item.title}
+                      </h4>
+                      <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                        <CalendarDays aria-hidden="true" className="h-3.5 w-3.5" />
+                        {item.period}
+                      </span>
+                    </div>
 
+                    <p className="mt-2 text-sm font-semibold text-zinc-800">{item.company}</p>
+                    {item.location && (
+                      <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-slate-500">
+                        <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                        {item.location}
+                      </p>
+                    )}
+                    {item.description && (
+                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                        {item.description}
+                      </p>
+                    )}
+                    {item.bullets && (
+                      <ul className="mt-3 space-y-2">
+                        {item.bullets.map((bullet) => (
+                          <li
+                            key={bullet}
+                            className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600"
+                          >
+                            <Check
+                              aria-hidden="true"
+                              className="mt-0.5 h-4 w-4 shrink-0 text-zinc-900"
+                            />
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section
+            id="education"
+            aria-labelledby="education-heading"
+            className="scroll-mt-28 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.045)] sm:p-7 lg:p-8"
+          >
+            <header className="mb-7 flex items-center gap-4 border-b border-slate-100 pb-5">
+              <span
+                aria-hidden="true"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-zinc-900 text-white"
+              >
+                <GraduationCap className="h-5 w-5" />
+              </span>
+              <div>
+                <h3
+                  id="education-heading"
+                  className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl"
+                >
+                  Education
+                </h3>
+                <p className="mt-1 text-sm text-slate-500">Academic qualifications and milestones</p>
+              </div>
+            </header>
+
+            <ol aria-label="Education timeline" className="space-y-0">
+              {educationList.map((item) => (
+                <li
+                  key={item.title}
+                  className="relative ml-[5px] border-l border-slate-200 pb-7 pl-6 last:border-transparent last:pb-0"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute -left-[7px] top-1.5 z-10 h-3 w-3 rounded-full bg-zinc-900 ring-4 ring-white"
+                  />
+                  <article>
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                      <h4 className="text-base font-bold leading-snug text-zinc-900 sm:text-[17px]">
+                        {item.title}
+                      </h4>
+                      {item.badge && (
+                        <span className="inline-flex w-fit shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                          {item.badge}
+                        </span>
+                      )}
+                    </div>
+
+                    {item.institution && (
+                      <p className="mt-2 text-sm font-medium leading-relaxed text-zinc-700">
+                        {item.institution}
+                      </p>
+                    )}
+                    {item.status && (
+                      <p className="mt-1 inline-flex items-center gap-2 text-sm font-medium text-emerald-700">
+                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                        {item.status}
+                      </p>
+                    )}
+                  </article>
+                </li>
+              ))}
+            </ol>
+          </section>
         </div>
-
       </div>
     </section>
   );

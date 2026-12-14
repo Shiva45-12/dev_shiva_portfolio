@@ -1,6 +1,8 @@
 import './globals.css';
 
 const siteUrl = 'https://www.shivavishwakarma.tech';
+const siteDescription =
+  'Shiva Vishwakarma is a software developer in Lucknow, India, specializing in MERN stack, React, Next.js, Node.js and MongoDB. Explore his projects and skills.';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -8,36 +10,7 @@ export const metadata = {
     default: 'Shiva Vishwakarma | Software Developer & MERN Stack Specialist',
     template: '%s | Shiva Vishwakarma',
   },
-  description:
-    'Official portfolio of Shiva Vishwakarma - Software Developer & MERN Stack Specialist based in Lucknow, India. Experienced in building responsive, scalable full-stack web applications with React, Next.js, Node.js, Express, MongoDB, and modern Tailwind CSS.',
-  keywords: [
-    'Shiva Vishwakarma',
-    'Shiva Vishwakarma Portfolio',
-    'Shiva Vishwakarma Software Developer',
-    'Shiva Vishwakarma MERN Stack Developer',
-    'Shiva Vishwakarma Lucknow',
-    'Shiva Vishwakarma Full Stack Developer',
-    'Software Developer Lucknow',
-    'MERN Stack Developer Lucknow',
-    'Full Stack Web Developer India',
-    'React.js Developer Portfolio',
-    'Next.js Developer Portfolio',
-    'Node.js Developer Lucknow',
-    'Express.js Developer',
-    'MongoDB Specialist',
-    'Tailwind CSS Developer',
-    'Freelance Web Developer India',
-    'Hire MERN Stack Developer',
-    'Best Developer Portfolio 2026',
-    'DigiCoders Technologies Shiva Vishwakarma',
-    'CoderWar 3.0 Winner',
-    'BookVardi Developer',
-    'DigiCampusPro Developer',
-    'EV Prime Admin Panel',
-    'Labo India Developer',
-    'Chaya Admin Panel',
-    'KTR Consultants Developer',
-  ],
+  description: siteDescription,
   authors: [
     {
       name: 'Shiva Vishwakarma',
@@ -59,8 +32,7 @@ export const metadata = {
     locale: 'en_IN',
     url: siteUrl,
     title: 'Shiva Vishwakarma | Software Developer & MERN Stack Specialist',
-    description:
-      'Passionate Software Developer and MERN Stack Specialist building innovative, scalable web solutions. Explore featured projects, tech stacks, and career milestones.',
+    description: siteDescription,
     siteName: 'Shiva Vishwakarma Portfolio',
     images: [
       {
@@ -74,8 +46,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Shiva Vishwakarma | Software Developer & MERN Stack Specialist',
-    description:
-      'Building innovative and scalable web applications with modern technologies. Check out my full-stack MERN portfolio.',
+    description: siteDescription,
     creator: '@Shiva45-12',
     images: ['/3DLogo.png'],
   },
@@ -120,7 +91,7 @@ const structuredData = {
       description:
         'Passionate Software Developer and MERN Stack Specialist based in Lucknow, India, crafting high-performance web applications with React, Next.js, Node.js, Express, MongoDB, and Tailwind CSS.',
       url: siteUrl,
-      image: `${siteUrl}/assets/shiva.png`,
+      image: `${siteUrl}/shiva-vishwakarma-digicoders.png`,
       email: 'mailto:sv575014@gmail.com',
       telephone: '+918112580707',
       address: {
@@ -134,6 +105,8 @@ const structuredData = {
         'https://www.linkedin.com/in/shiva-vishwakarma-b13888308',
         'https://www.instagram.com/ram__bhakt_shiva_vishwakarma45',
         'https://www.upwork.com/freelancers/~01c647272fc5d9cb27',
+        'https://www.youtube.com/@ShivaVishwakarma-45',
+        'https://x.com/Shiva_45_12',
       ],
       worksFor: {
         '@type': 'Organization',
@@ -173,7 +146,7 @@ const structuredData = {
       publisher: {
         '@id': `${siteUrl}/#person`,
       },
-      inLanguage: 'en-US',
+      inLanguage: 'en-IN',
     },
     {
       '@type': 'ProfilePage',

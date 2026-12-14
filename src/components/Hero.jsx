@@ -100,7 +100,7 @@ export default function Hero() {
       {/* MAIN HERO CONTENT - INSTANT 0ms RENDER WITHOUT DELAY */}
       {/* ============================================================== */}
       <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 w-full flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 xl:gap-6 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 xl:gap-6 items-center lg:h-full">
           
           {/* ============================================================== */}
           {/* LEFT COLUMN: HERO HEADINGS, CTAS, SOCIALS (Cols 1-7) */}
@@ -206,7 +206,7 @@ MERN Stack & Full Stack Developer              </span>
           {/* ============================================================== */}
           {/* RIGHT COLUMN: SHIVA CUTOUT + DREAM CODE BUILD CALLIGRAPHY (Cols 8-12) */}
           {/* ============================================================== */}
-          <div className="hidden lg:flex lg:col-span-5 relative items-end justify-center select-none h-[420px] lg:h-[470px] xl:h-[520px] 2xl:h-[560px] max-h-[calc(100svh-6rem)] pr-12 xl:pr-16">
+          <div className="hidden lg:flex lg:col-span-5 relative items-end justify-center select-none lg:self-end lg:-translate-y-4 h-[420px] lg:h-[min(calc(100svh-2rem),44vw)] max-h-[calc(100svh-2rem)] pr-12 xl:pr-16">
             <div className="w-full h-full relative flex items-end justify-center">
               
               {/* Concentric Circular Orbit Arc Lines behind Shiva */}
@@ -227,7 +227,7 @@ MERN Stack & Full Stack Developer              </span>
                   alt="Shiva Vishwakarma - Software Developer"
                   fetchPriority="high"
                   loading="eager"
-                  className="w-auto h-full max-h-[calc(100svh-6.5rem)] object-contain drop-shadow-[0_16px_30px_rgba(0,0,0,0.18)] filter contrast-[1.03] transition-transform duration-700 ease-out hover:scale-[1.01]"
+                  className="w-auto h-full shrink-0 max-w-none object-contain lg:translate-y-6 drop-shadow-[0_16px_30px_rgba(0,0,0,0.18)] filter contrast-[1.03] transition-transform duration-700 ease-out hover:scale-[1.01]"
                 />
               </div>
 

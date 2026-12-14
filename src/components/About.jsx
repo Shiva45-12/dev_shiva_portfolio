@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import {
   ArrowRight,
   Briefcase,
@@ -10,7 +9,6 @@ import {
   Mail,
   Globe,
 } from 'lucide-react';
-import shivaImg from '../assets/shiva.png';
 import Reveal from './Reveal';
 
 export default function About() {
@@ -87,9 +85,9 @@ export default function About() {
                 {/* Real Photo Cutout of Shiva */}
                 <div className="relative z-10 w-full h-full flex items-end justify-center overflow-hidden">
                   <img
-                    src={shivaImg?.src || shivaImg}
-                    alt="Shiva Vishwakarma, Software Developer"
-                    className="w-auto h-[95%] object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.18)] transition-transform duration-700 group-hover:scale-[1.02]"
+                    src="/shiva-vishwakarma-digicoders.png"
+                    alt="Shiva Vishwakarma standing in a suit at the DigiCoders Technologies office"
+                    className="w-full h-full object-cover object-top drop-shadow-[0_15px_30px_rgba(0,0,0,0.18)] transition-transform duration-700 group-hover:scale-[1.02]"
                   />
                 </div>
 
