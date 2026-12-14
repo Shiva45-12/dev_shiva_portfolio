@@ -85,7 +85,7 @@ export default function Hero() {
         {/* Photorealistic 3D Claymorphic Fluid Wave Backdrop */}
         <img
           src={heroLightBg?.src || heroLightBg}
-          alt="Claymorphic 3D Waves Backdrop"
+          alt=""
           fetchPriority="high"
           loading="eager"
           className="w-full h-full object-cover object-center opacity-90 transition-opacity duration-300"
@@ -120,9 +120,9 @@ export default function Hero() {
 
             {/* Main Hero Heading */}
             <div className="space-y-0.5">
-              <h2 className="text-xl sm:text-2xl lg:text-2xl xl:text-3xl font-semibold text-zinc-800 tracking-tight">
-                Hello, I'm
-              </h2>
+              <p className="text-xl sm:text-2xl lg:text-2xl xl:text-3xl font-semibold text-zinc-800 tracking-tight">
+  Hello, I'm
+</p>
               <h1 className="text-3xl sm:text-5xl lg:text-[42px] xl:text-[54px] 2xl:text-[62px] font-black text-black tracking-tight leading-[1.08] whitespace-normal">
                 Shiva Vishwakarma<span className="font-light text-zinc-950 animate-pulse ml-0.5">|</span>
               </h1>
@@ -131,8 +131,7 @@ export default function Hero() {
             {/* Subheading / Role with Accent Horizontal Line */}
             <div className="flex items-center gap-3 sm:gap-4">
               <span className="text-lg sm:text-xl lg:text-xl xl:text-2xl font-extrabold text-zinc-950 tracking-tight">
-                Software Developer
-              </span>
+MERN Stack & Full Stack Developer              </span>
               <div className="h-[2px] w-14 sm:w-20 bg-zinc-300 rounded-full"></div>
             </div>
 
@@ -160,7 +159,7 @@ export default function Hero() {
 
             {/* Short Bio */}
             <p className="text-xs sm:text-sm lg:text-[14px] xl:text-[15px] text-zinc-600 font-normal leading-relaxed max-w-lg lg:max-w-xl">
-              Building innovative and scalable web applications with modern technologies to turn ideas into reality.
+              Building responsive and scalable web applications using React, Next.js, Node.js, Express.js, MongoDB and Flutter. I enjoy turning ideas into user-friendly digital products.
             </p>
 
             {/* Dual Action Buttons */}

@@ -310,14 +310,14 @@ export default function Skills() {
             {/* Main Section Heading */}
             <Reveal animation="fade-up" delay={150}>
               <h2 className="text-3xl sm:text-4xl lg:text-[44px] xl:text-[48px] font-black text-black tracking-tight leading-tight">
-                My Skills
+                My Technical Skills & Technologies
               </h2>
             </Reveal>
 
             {/* Subtitle Paragraph */}
             <Reveal animation="fade-up" delay={200}>
               <p className="text-xs sm:text-sm lg:text-[14px] text-zinc-600 leading-relaxed font-normal max-w-[260px]">
-                Technologies and tools I work with to build modern, performant products.
+                I work with technologies like React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, NestJS and Flutter to build responsive web applications, full-stack solutions and cross-platform mobile apps.
               </p>
             </Reveal>
 
@@ -376,9 +376,9 @@ export default function Skills() {
                         </div>
 
                         {/* Skill Name */}
-                        <span className="text-xs sm:text-[13px] font-bold text-zinc-900 group-hover:text-black tracking-tight truncate">
-                          {skill.name}
-                        </span>
+                        <p className="text-xs sm:text-[13px] font-bold text-zinc-900 group-hover:text-black tracking-tight truncate">
+  {skill.name}
+</p>
                       </div>
                     </Reveal>
                   );

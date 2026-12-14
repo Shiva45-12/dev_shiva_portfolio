@@ -88,7 +88,7 @@ export default function About() {
                 <div className="relative z-10 w-full h-full flex items-end justify-center overflow-hidden">
                   <img
                     src={shivaImg?.src || shivaImg}
-                    alt="Shiva Vishwakarma"
+                    alt="Shiva Vishwakarma, Software Developer"
                     className="w-auto h-[95%] object-contain drop-shadow-[0_15px_30px_rgba(0,0,0,0.18)] transition-transform duration-700 group-hover:scale-[1.02]"
                   />
                 </div>
@@ -126,14 +126,14 @@ export default function About() {
             {/* Main Section Heading */}
             <Reveal animation="fade-up" delay={150}>
               <h2 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[42px] font-black text-black tracking-tight leading-[1.12]">
-                Who Am I ?
+               Who Am I? | Software Developer
               </h2>
             </Reveal>
 
             {/* Description Paragraph */}
             <Reveal animation="fade-up" delay={200}>
               <p className="text-xs sm:text-sm lg:text-[14px] text-zinc-600 leading-relaxed font-normal">
-                I am a passionate Software Developer with 1.5+ years of experience in MERN Stack and modern technologies. I love to build scalable web applications and solve real-world problems with innovative solutions.
+               I am a Software Developer with 1.5+ years of experience in building modern web applications. I specialize in the MERN stack, including React.js, Node.js, Express.js and MongoDB, and also work with Next.js and Flutter to develop responsive, scalable and user-friendly digital solutions.
               </p>
             </Reveal>
 

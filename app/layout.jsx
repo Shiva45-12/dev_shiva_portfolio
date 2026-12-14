@@ -1,6 +1,6 @@
 import './globals.css';
 
-const siteUrl = 'https://shivavishwakarma.vercel.app';
+const siteUrl = 'https://www.shivavishwakarma.tech';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
