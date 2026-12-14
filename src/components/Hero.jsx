@@ -107,16 +107,7 @@ export default function Hero() {
           {/* ============================================================== */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left gap-3 sm:gap-4 lg:gap-3 xl:gap-3.5">
             
-            {/* Status Badge: Available for Opportunities */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:py-1.5 rounded-full bg-white/95 border border-slate-200/80 shadow-[0_2px_10px_rgba(0,0,0,0.05)] backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 shadow-[0_0_8px_#10b981]"></span>
-              </span>
-              <span className="text-xs font-semibold text-zinc-700 tracking-wide">
-                Available for Opportunities
-              </span>
-            </div>
+           
 
             {/* Main Hero Heading */}
             <div className="space-y-0.5">
