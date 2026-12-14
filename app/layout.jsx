@@ -65,8 +65,8 @@ export const metadata = {
     images: [
       {
         url: '/3DLogo.png',
-        width: 1200,
-        height: 630,
+        width: 2172,
+        height: 724,
         alt: 'Shiva Vishwakarma - Software Developer Portfolio',
       },
     ],
