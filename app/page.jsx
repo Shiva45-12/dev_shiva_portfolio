@@ -18,7 +18,7 @@ async function fetchInitialList(endpoint) {
   try {
     const response = await fetch(`${apiBaseUrl}/${endpoint}`, {
       cache: 'no-store',
-      signal: AbortSignal.timeout(2500),
+      signal: AbortSignal.timeout(7000),
     });
 
     if (!response.ok) {

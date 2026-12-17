@@ -126,20 +126,51 @@ export default async function ProjectDetailPage({ params }) {
 
   const structuredData = {
     '@context': 'https://schema.org',
-    '@type': 'CreativeWork',
-    name: projectTitle,
-    headline: project.metaTitle || projectTitle,
-    description,
-    image: absoluteImageUrl,
-    url: canonicalUrl,
-    creator: {
-      '@type': 'Person',
-      name: 'Shiva Vishwakarma',
-      url: siteUrl,
-    },
-    inLanguage: 'en-IN',
-    ...(project.category ? { genre: project.category } : {}),
-    ...(technologies.length ? { keywords: technologies } : {}),
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${canonicalUrl}#project`,
+        name: projectTitle,
+        headline: project.metaTitle || projectTitle,
+        description,
+        image: absoluteImageUrl,
+        url: canonicalUrl,
+        creator: {
+          '@type': 'Person',
+          name: 'Shiva Vishwakarma',
+          url: siteUrl,
+        },
+        inLanguage: 'en-IN',
+        ...(project.createdAt ? { dateCreated: project.createdAt } : {}),
+        ...(project.updatedAt ? { dateModified: project.updatedAt } : {}),
+        ...(project.category ? { genre: project.category } : {}),
+        ...(technologies.length ? { keywords: technologies } : {}),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonicalUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'Home',
+            item: siteUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Projects',
+            item: `${siteUrl}/#projects`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: projectTitle,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
   };
 
   const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');

@@ -4,6 +4,7 @@ const siteUrl = 'https://www.shivavishwakarma.tech';
 const siteDescription =
   'Shiva Vishwakarma is a software developer in Lucknow, India, specializing in MERN stack, React, Next.js, Node.js and MongoDB. Explore his projects and skills.';
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -47,7 +48,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Shiva Vishwakarma | Software Developer & MERN Stack Specialist',
     description: siteDescription,
-    creator: '@Shiva45-12',
+    creator: '@Shiva_45_12',
     images: ['/3DLogo.png'],
   },
   robots: {
@@ -71,6 +72,7 @@ export const metadata = {
   },
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const viewport = {
   themeColor: '#ffffff',
   width: 'device-width',
@@ -113,10 +115,16 @@ const structuredData = {
         name: 'DigiCoders Technologies Pvt. Ltd.',
         url: 'https://digicoders.in',
       },
-      alumniOf: {
-        '@type': 'EducationalOrganization',
-        name: 'Dr. Rammanohar Lohia Avadh University',
-      },
+      alumniOf: [
+        {
+          '@type': 'EducationalOrganization',
+          name: 'Dr. A.P.J. Abdul Kalam Technical University (AKTU)',
+        },
+        {
+          '@type': 'EducationalOrganization',
+          name: 'Government Polytechnic, Kanpur Dehat',
+        },
+      ],
       knowsAbout: [
         'JavaScript',
         'TypeScript',
@@ -125,6 +133,8 @@ const structuredData = {
         'Node.js',
         'Express.js',
         'MongoDB',
+        'Flutter',
+        'Dart',
         'Tailwind CSS',
         'RESTful APIs',
         'Full Stack Development',
