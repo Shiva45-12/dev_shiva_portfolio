@@ -1,220 +1,423 @@
-import { ArrowRight, Briefcase, CalendarDays, Check, GraduationCap, MapPin } from 'lucide-react';
+'use client';
+
+import { useState } from 'react';
+import {
+  ArrowRight,
+  Briefcase,
+  Building2,
+  CalendarDays,
+  ChevronRight,
+  Code2,
+  GraduationCap,
+  MapPin,
+  Star,
+  Users,
+  CheckCircle2,
+} from 'lucide-react';
+import { DigiCodersLogo, SummerTrainingIcon } from './DigiCodersLogo';
 
 export default function Experience() {
-  const experienceList = [
+  const [activeTab, setActiveTab] = useState('experience');
+  const [expandedId, setExpandedId] = useState('exp-mern');
+
+  const experienceItems = [
     {
-      title: 'MERN Stack Developer',
-      period: '2024 – Present',
-      company: 'DigiCoder Technology Pvt. Ltd.',
-      location: 'Lucknow, Uttar Pradesh',
-      bullets: [
-        'Developed and maintained web applications',
-        'Worked on MERN Stack projects',
-        'Collaborated with a skilled team',
+      id: 'exp-mern',
+      company: 'DigiCoders Technologies (P) Ltd.',
+      location: 'Lucknow, India',
+      role: 'MERN Stack Developer',
+      period: 'Jun 2025 – Present',
+      summary:
+        'Developed and maintained scalable web applications using React.js, Node.js & MongoDB. Worked on multiple projects including e-commerce, ERP and admin dashboards.',
+      logoType: 'light',
+      highlights: [
+        'Engineered full-stack client web applications with React.js, Next.js, Node.js, and MongoDB.',
+        'Built admin panels, RESTful APIs, authentication flows, and Cloudinary media pipelines.',
+        'Collaborated with cross-functional frontend and Flutter mobile teams for production releases.',
       ],
+      stack: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB'],
     },
     {
-      title: 'Summer Training',
-      period: '2024',
-      company: 'DigiCoder Technology Pvt. Ltd.',
-      description: 'Worked on real-world projects',
+      id: 'exp-intern',
+      company: 'DigiCoders Technologies (P) Ltd.',
+      location: 'Lucknow, India',
+      role: 'Full Stack Web Development (Intern)',
+      period: 'May 2025 – Jun 2025',
+      summary:
+        'Trained in modern web technologies including React.js, Node.js & MongoDB. Built real-world projects and enhanced development skills.',
+      logoType: 'dark',
+      highlights: [
+        'Built interactive frontend modules with React, Tailwind CSS, and state management.',
+        'Developed backend CRUD APIs and connected databases with Express.js and MongoDB.',
+      ],
+      stack: ['React.js', 'Node.js', 'MongoDB', 'Tailwind CSS'],
+    },
+    {
+      id: 'exp-summer',
+      company: 'DigiCoders Summer Training',
+      location: 'Lucknow, India',
+      role: 'Web Development Internship',
+      period: 'May 2024 – Jun 2024',
+      summary:
+        'Learned core concepts of web development and worked on small projects during the internship.',
+      logoType: 'training',
+      highlights: [
+        'Mastered HTML5, CSS3, JavaScript fundamentals, and responsive UI layout patterns.',
+        'Completed hands-on mini projects and team code reviews.',
+      ],
+      stack: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
     },
   ];
 
-  const educationList = [
+  const trainingItems = [
     {
-      title: 'B.Tech (IT)',
-      badge: '3rd Semester',
-      institution: 'AKTU, Uttar Pradesh',
-      status: 'Currently pursuing',
+      id: 'trn-fullstack',
+      company: 'DigiCoders Technologies (P) Ltd.',
+      location: 'Lucknow, India',
+      role: 'Full Stack Web Development Program',
+      period: 'May 2025 – Jun 2025',
+      summary:
+        'Intensive industry training focused on production MERN architecture, REST APIs, authentication, and deployment workflows.',
+      logoType: 'dark',
+      highlights: [
+        'Completed real-world full-stack assignments and live deployment workflows.',
+        'Practiced Git branching, Postman API testing, and responsive UI engineering.',
+      ],
+      stack: ['MERN Stack', 'JWT Auth', 'Git & GitHub', 'Postman'],
     },
     {
-      title: 'Diploma in Computer Science Eng.',
-      badge: '69%',
-      institution: 'GPS Kanpur Dehat (2025)',
-    },
-    {
-      title: '12th Janta Janardan Inter College (2022)',
-      badge: '77%',
-    },
-    {
-      title: '10th Janta Janardan Inter College (2020)',
-      badge: '84%',
+      id: 'trn-summer',
+      company: 'DigiCoders Summer Training',
+      location: 'Lucknow, India',
+      role: 'Web Development Summer Training',
+      period: 'May 2024 – Jun 2024',
+      summary:
+        'Foundational summer training covering modern frontend design, JavaScript DOM programming, and dynamic web interfaces.',
+      logoType: 'training',
+      highlights: [
+        'Built responsive multi-page websites from scratch using modern CSS and JavaScript.',
+        'Learned clean code structure and UI/UX best practices.',
+      ],
+      stack: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
     },
   ];
+
+  const stats = [
+    {
+      icon: Briefcase,
+      value: '1.5+ Years',
+      label: 'Experience',
+    },
+    {
+      icon: Code2,
+      value: '50+',
+      label: 'Projects Completed',
+    },
+    {
+      icon: Users,
+      value: 'Collaborated with',
+      label: 'Teams',
+    },
+    {
+      icon: Star,
+      value: '100%',
+      label: 'Dedication',
+    },
+  ];
+
+  const visibleItems = activeTab === 'experience' ? experienceItems : trainingItems;
+
+  const renderCardLogo = (logoType) => {
+    if (logoType === 'dark') {
+      return (
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-zinc-800 bg-[#0B0B0F] p-1 shadow-sm sm:h-[72px] sm:w-[72px]">
+          <DigiCodersLogo variant="dark" className="h-full w-full" />
+        </div>
+      );
+    }
+    if (logoType === 'training') {
+      return (
+        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50 shadow-2xs sm:h-[72px] sm:w-[72px]">
+          <SummerTrainingIcon className="h-full w-full" />
+        </div>
+      );
+    }
+    return (
+      <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-1 shadow-2xs sm:h-[72px] sm:w-[72px]">
+        <DigiCodersLogo variant="light" className="h-full w-full" />
+      </div>
+    );
+  };
 
   return (
     <section
       id="experience"
       aria-labelledby="career-heading"
-      className="border-t border-slate-200/80 bg-slate-50/70 py-16 text-zinc-900 sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-t border-slate-200/80 bg-[#fcfcfd] py-16 text-zinc-900 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="mb-9 flex flex-col gap-6 sm:mb-11 sm:flex-row sm:items-end sm:justify-between">
-          <div className="max-w-3xl">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-700">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-zinc-900" />
-              Career &amp; education
-            </p>
-            <h2
-              id="career-heading"
-              className="text-3xl font-black leading-tight tracking-tight text-black sm:text-4xl lg:text-5xl"
-            >
-              Professional Experience &amp; Education
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
-              Explore my work experience, technical training, and academic qualifications.
-            </p>
+      {/* Subtle Ambient Light Shapes & Dot Matrix */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 -left-20 h-72 w-72 rounded-full bg-gradient-to-br from-slate-200/45 via-slate-100/30 to-transparent blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-gradient-to-bl from-slate-200/45 via-slate-100/25 to-transparent blur-2xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-6 top-16 hidden grid-cols-6 gap-2 opacity-40 lg:grid"
+      >
+        {Array.from({ length: 24 }).map((_, i) => (
+          <span key={i} className="h-1 w-1 rounded-full bg-slate-400" />
+        ))}
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Centered Header + Tabs */}
+        <header className="mx-auto max-w-2xl text-center">
+          <div className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white px-4 py-1.5 text-xs font-semibold text-zinc-800 shadow-2xs">
+            <Briefcase aria-hidden="true" className="h-3.5 w-3.5 text-zinc-900" />
+            <span>My Journey</span>
           </div>
 
-          <a
-            href="#contact"
-            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-zinc-900 px-5 py-3 text-sm font-bold text-white shadow-[0_6px_18px_rgba(0,0,0,0.14)] transition hover:-translate-y-0.5 hover:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
+          <h2
+            id="career-heading"
+            className="text-3xl font-black tracking-tight text-black sm:text-4xl lg:text-[46px] lg:leading-[1.12]"
           >
-            Let&apos;s connect
-            <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </a>
+            Work Experience
+          </h2>
+
+          <p className="mt-2.5 text-sm leading-relaxed text-zinc-600 sm:text-base">
+            A journey of growth, learning and building impactful solutions.
+          </p>
+
+          {/* Experience / Training Toggle */}
+          <div
+            role="tablist"
+            aria-label="Career journey category"
+            className="mt-6 inline-flex items-center gap-1 rounded-full border border-slate-200/90 bg-white p-1 shadow-[0_4px_16px_rgba(15,23,42,0.05)]"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'experience'}
+              onClick={() => {
+                setActiveTab('experience');
+                setExpandedId('exp-mern');
+              }}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer sm:text-sm ${
+                activeTab === 'experience'
+                  ? 'bg-black text-white shadow-sm'
+                  : 'text-zinc-700 hover:text-black'
+              }`}
+            >
+              <Briefcase aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>Experience</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'training'}
+              onClick={() => {
+                setActiveTab('training');
+                setExpandedId('trn-fullstack');
+              }}
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all cursor-pointer sm:text-sm ${
+                activeTab === 'training'
+                  ? 'bg-black text-white shadow-sm'
+                  : 'text-zinc-700 hover:text-black'
+              }`}
+            >
+              <GraduationCap aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>Training</span>
+            </button>
+          </div>
         </header>
 
-        <div className="grid items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
-          <section
-            aria-labelledby="work-experience-heading"
-            className="rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.045)] sm:p-7 lg:p-8"
-          >
-            <header className="mb-7 flex items-center gap-4 border-b border-slate-100 pb-5">
-              <span
-                aria-hidden="true"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-zinc-900 text-white"
-              >
-                <Briefcase className="h-5 w-5" />
+        {/* Main 2-Column Showcase */}
+        <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column: Career Intro + DigiCoders Logo + Company Card */}
+          <div className="flex flex-col items-start text-left lg:col-span-4">
+            <div className="flex items-center gap-2.5">
+              <span className="h-[2px] w-7 rounded-full bg-zinc-900" />
+              <span className="text-xs font-semibold tracking-wide text-zinc-700 sm:text-sm">
+                Career Journey
               </span>
-              <div>
-                <h3
-                  id="work-experience-heading"
-                  className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl"
-                >
-                  Work Experience
-                </h3>
-                <p className="mt-1 text-sm text-slate-500">Professional roles and training</p>
+            </div>
+
+            <h3 className="mt-3 text-3xl font-black leading-[1.12] tracking-tight text-black sm:text-[34px]">
+              My Professional Experience
+            </h3>
+
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-600">
+              I have worked with modern technologies and contributed to real-world projects in the software industry.
+            </p>
+
+            {/* Centered Crisp Vector DigiCoders Logo */}
+            <div className="my-6 flex w-full justify-center lg:justify-start lg:pl-4">
+              <div className="rounded-full bg-white p-2 shadow-[0_10px_30px_rgba(15,23,42,0.06)] ring-1 ring-slate-200/70">
+                <DigiCodersLogo variant="light" className="h-40 w-40 sm:h-44 sm:w-44" />
               </div>
-            </header>
+            </div>
 
-            <ol aria-label="Professional experience timeline" className="space-y-0">
-              {experienceList.map((item) => (
-                <li
-                  key={`${item.title}-${item.period}`}
-                  className="relative ml-[5px] border-l border-slate-200 pb-8 pl-6 last:border-transparent last:pb-0"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[7px] top-1.5 z-10 h-3 w-3 rounded-full bg-zinc-900 ring-4 ring-white"
-                  />
-                  <article>
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                      <h4 className="text-base font-bold leading-snug text-zinc-900 sm:text-[17px]">
-                        {item.title}
-                      </h4>
-                      <span className="inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                        <CalendarDays aria-hidden="true" className="h-3.5 w-3.5" />
-                        {item.period}
-                      </span>
-                    </div>
-
-                    <p className="mt-2 text-sm font-semibold text-zinc-800">{item.company}</p>
-                    {item.location && (
-                      <p className="mt-1 inline-flex items-center gap-1.5 text-sm text-slate-500">
-                        <MapPin aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
-                        {item.location}
-                      </p>
-                    )}
-                    {item.description && (
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                        {item.description}
-                      </p>
-                    )}
-                    {item.bullets && (
-                      <ul className="mt-3 space-y-2">
-                        {item.bullets.map((bullet) => (
-                          <li
-                            key={bullet}
-                            className="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600"
-                          >
-                            <Check
-                              aria-hidden="true"
-                              className="mt-0.5 h-4 w-4 shrink-0 text-zinc-900"
-                            />
-                            <span>{bullet}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </article>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section
-            id="education"
-            aria-labelledby="education-heading"
-            className="scroll-mt-28 rounded-3xl border border-slate-200/90 bg-white p-5 shadow-[0_8px_28px_rgba(15,23,42,0.045)] sm:p-7 lg:p-8"
-          >
-            <header className="mb-7 flex items-center gap-4 border-b border-slate-100 pb-5">
-              <span
-                aria-hidden="true"
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-zinc-900 text-white"
-              >
-                <GraduationCap className="h-5 w-5" />
+            {/* Company Location Pill Box */}
+            <div className="flex w-full max-w-xs items-center gap-3 rounded-2xl border border-slate-200/90 bg-white px-4 py-3 shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-zinc-800">
+                <Building2 aria-hidden="true" className="h-4 w-4" />
               </span>
-              <div>
-                <h3
-                  id="education-heading"
-                  className="text-xl font-extrabold tracking-tight text-zinc-900 sm:text-2xl"
-                >
-                  Education
-                </h3>
-                <p className="mt-1 text-sm text-slate-500">Academic qualifications and milestones</p>
+              <div className="min-w-0">
+                <p className="truncate text-xs font-bold text-zinc-900 sm:text-[13px]">
+                  DigiCoders Technologies (P) Ltd.
+                </p>
+                <p className="text-[11px] font-medium text-slate-500">Lucknow, India</p>
               </div>
-            </header>
+            </div>
 
-            <ol aria-label="Education timeline" className="space-y-0">
-              {educationList.map((item) => (
-                <li
-                  key={item.title}
-                  className="relative ml-[5px] border-l border-slate-200 pb-7 pl-6 last:border-transparent last:pb-0"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[7px] top-1.5 z-10 h-3 w-3 rounded-full bg-zinc-900 ring-4 ring-white"
-                  />
-                  <article>
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                      <h4 className="text-base font-bold leading-snug text-zinc-900 sm:text-[17px]">
-                        {item.title}
-                      </h4>
-                      {item.badge && (
-                        <span className="inline-flex w-fit shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                          {item.badge}
-                        </span>
+            {/* CTA Button */}
+            <a
+              href="#projects"
+              className="group mt-5 inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-xs font-bold text-white shadow-[0_8px_22px_rgba(0,0,0,0.2)] transition-all hover:-translate-y-0.5 hover:bg-zinc-800 sm:px-6 sm:py-3 sm:text-sm"
+            >
+              <span>View Experience</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1"
+              />
+            </a>
+          </div>
+
+          {/* Right Column: Vertical Timeline Cards */}
+          <div className="relative lg:col-span-8">
+            {/* Vertical Timeline Line */}
+            <div
+              aria-hidden="true"
+              className="absolute bottom-12 left-3 top-12 hidden w-[2px] bg-slate-200 sm:block"
+            />
+
+            <ol aria-label="Work experience timeline" className="space-y-4 sm:space-y-5">
+              {visibleItems.map((item) => {
+                const isExpanded = expandedId === item.id;
+
+                return (
+                  <li key={item.id} className="relative sm:pl-10">
+                    {/* Timeline Node Dot */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-[5px] top-12 z-10 hidden h-3.5 w-3.5 rounded-full border-2 border-white shadow-sm transition-colors sm:block ${
+                        isExpanded ? 'bg-black ring-4 ring-slate-200/80' : 'bg-zinc-800'
+                      }`}
+                    />
+
+                    <article className="group rounded-3xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_26px_rgba(15,23,42,0.045)] transition-all duration-300 hover:border-slate-300 hover:shadow-[0_14px_34px_rgba(15,23,42,0.08)] sm:p-5">
+                      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        {/* Left Logo + Role Info */}
+                        <div className="flex min-w-0 flex-1 items-start gap-4">
+                          {renderCardLogo(item.logoType)}
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="min-w-0">
+                                <p className="text-sm font-bold text-zinc-900 sm:text-[15px]">
+                                  {item.company}
+                                </p>
+                                <p className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                                  <MapPin aria-hidden="true" className="h-3 w-3 shrink-0" />
+                                  <span>{item.location}</span>
+                                </p>
+                              </div>
+
+                              {/* Date Pill */}
+                              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200/90 bg-slate-50 px-3 py-1 text-[11px] font-semibold text-zinc-700 sm:text-xs">
+                                <CalendarDays aria-hidden="true" className="h-3.5 w-3.5 text-zinc-600" />
+                                <span>{item.period}</span>
+                              </span>
+                            </div>
+
+                            <h4 className="mt-2 text-base font-extrabold tracking-tight text-black sm:text-[17px]">
+                              {item.role}
+                            </h4>
+
+                            <p className="mt-1 text-xs leading-relaxed text-zinc-600 sm:text-[13px]">
+                              {item.summary}
+                            </p>
+                          </div>
+                        </div>
+
+                        {/* Right Expand / Details Arrow Button */}
+                        <button
+                          type="button"
+                          onClick={() => setExpandedId(isExpanded ? null : item.id)}
+                          aria-expanded={isExpanded}
+                          aria-label={`${isExpanded ? 'Hide' : 'View'} details for ${item.role}`}
+                          className="flex h-9 w-9 shrink-0 items-center justify-center self-end rounded-full border border-slate-200/90 bg-white text-zinc-700 shadow-2xs transition-all hover:border-slate-300 hover:bg-black hover:text-white cursor-pointer sm:self-center"
+                        >
+                          <ChevronRight
+                            aria-hidden="true"
+                            className={`h-4 w-4 transition-transform duration-300 ${
+                              isExpanded ? 'rotate-90' : ''
+                            }`}
+                          />
+                        </button>
+                      </div>
+
+                      {/* Expandable Highlights & Tech Stack */}
+                      {isExpanded && (
+                        <div className="mt-4 border-t border-slate-100 pt-4 sm:pl-[88px]">
+                          <ul className="space-y-1.5">
+                            {item.highlights.map((point) => (
+                              <li
+                                key={point}
+                                className="flex items-start gap-2 text-xs leading-relaxed text-zinc-600 sm:text-[13px]"
+                              >
+                                <CheckCircle2
+                                  aria-hidden="true"
+                                  className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600"
+                                />
+                                <span>{point}</span>
+                              </li>
+                            ))}
+                          </ul>
+
+                          <div className="mt-3 flex flex-wrap gap-1.5">
+                            {item.stack.map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-700"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
                       )}
-                    </div>
-
-                    {item.institution && (
-                      <p className="mt-2 text-sm font-medium leading-relaxed text-zinc-700">
-                        {item.institution}
-                      </p>
-                    )}
-                    {item.status && (
-                      <p className="mt-1 inline-flex items-center gap-2 text-sm font-medium text-emerald-700">
-                        <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
-                        {item.status}
-                      </p>
-                    )}
-                  </article>
-                </li>
-              ))}
+                    </article>
+                  </li>
+                );
+              })}
             </ol>
-          </section>
+          </div>
+        </div>
+
+        {/* Bottom 4-Column Stat Bar */}
+        <div className="mt-12 overflow-hidden rounded-3xl border border-slate-200/90 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.045)]">
+          <dl className="grid grid-cols-2 divide-y divide-slate-200/70 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+            {stats.map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className="flex flex-col items-center justify-center px-4 py-5 text-center sm:py-6"
+                >
+                  <Icon aria-hidden="true" className="mb-1.5 h-5 w-5 text-zinc-800" />
+                  <dd className="text-base font-extrabold tracking-tight text-black sm:text-lg">
+                    {stat.value}
+                  </dd>
+                  <dt className="mt-0.5 text-xs font-medium text-slate-500">{stat.label}</dt>
+                </div>
+              );
+            })}
+          </dl>
         </div>
       </div>
     </section>

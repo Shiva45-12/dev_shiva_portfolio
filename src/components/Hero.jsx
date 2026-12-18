@@ -1,4 +1,5 @@
 'use client';
+/* global process */
 
 import React from 'react';
 import { ArrowRight, Download } from 'lucide-react';
@@ -115,7 +116,7 @@ export default function Hero() {
   Hello, I'm
 </p>
               <h1 className="text-3xl sm:text-5xl lg:text-[42px] xl:text-[54px] 2xl:text-[62px] font-black text-black tracking-tight leading-[1.08] whitespace-normal">
-                Shiva Vishwakarma<span className="font-light text-zinc-950 animate-pulse ml-0.5">|</span>
+                Shiva Vishwakarma<span aria-hidden="true" className="font-light text-zinc-950 animate-pulse ml-0.5">|</span>
               </h1>
             </div>
 

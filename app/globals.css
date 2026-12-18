@@ -205,13 +205,58 @@
 }
 
 .testimonials-marquee-wrapper:hover .testimonials-marquee-track,
-.testimonials-marquee-wrapper:focus-within .testimonials-marquee-track,
-.testimonials-marquee-track[data-paused="true"] {
+.testimonials-marquee-wrapper:focus-within .testimonials-marquee-track {
   animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .testimonials-marquee-track {
+    animation: none;
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Smooth Dual-Direction Infinite Skills Marquee */
+@keyframes skillsMarqueeRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes skillsMarqueeLtr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.skills-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.skills-marquee-ltr {
+  animation: skillsMarqueeLtr var(--skills-duration, 32s) linear infinite;
+}
+
+.skills-marquee-rtl {
+  animation: skillsMarqueeRtl var(--skills-duration, 34s) linear infinite;
+}
+
+.skills-marquee-wrapper:hover .skills-marquee-track,
+.skills-marquee-wrapper:focus-within .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-marquee-track {
     animation: none;
     width: 100%;
     overflow-x: auto;

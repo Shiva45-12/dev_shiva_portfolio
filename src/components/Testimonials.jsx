@@ -2,7 +2,7 @@
 /* global process */
 
 import { useState, useEffect } from 'react';
-import { Star, Quote, MapPin, Sparkles, Pause, Play } from 'lucide-react';
+import { Star, Quote, MapPin, Sparkles } from 'lucide-react';
 
 const AVATAR_COLORS = [
   'bg-slate-900 text-white',
@@ -21,7 +21,6 @@ export default function Testimonials({ initialTestimonials }) {
   const hasInitialTestimonials = Array.isArray(initialTestimonials);
   const [testimonialsList, setTestimonialsList] = useState(initialTestimonials || []);
   const [isLoading, setIsLoading] = useState(!hasInitialTestimonials);
-  const [isPaused, setIsPaused] = useState(false);
 
   // Fetch live testimonials dynamically from backend API
   useEffect(() => {
@@ -265,7 +264,6 @@ export default function Testimonials({ initialTestimonials }) {
             <div className="overflow-hidden py-3">
               <div
                 className="testimonials-marquee-track"
-                data-paused={isPaused ? 'true' : 'false'}
                 style={{ '--marquee-duration': `${marqueeDurationSeconds}s` }}
               >
                 {/* Half 1: Primary accessible track (+ visual padding if < 4 items) */}
@@ -302,28 +300,6 @@ export default function Testimonials({ initialTestimonials }) {
                   )}
                 </ul>
               </div>
-            </div>
-
-            {/* Subtle Pause / Resume Control */}
-            <div className="mt-4 flex justify-center px-4">
-              <button
-                type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
-                aria-pressed={isPaused}
-                className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50/90 px-3.5 py-1.5 text-xs font-semibold text-zinc-700 shadow-2xs transition-colors hover:border-slate-300 hover:bg-white hover:text-black cursor-pointer"
-              >
-                {isPaused ? (
-                  <>
-                    <Play aria-hidden="true" className="h-3 w-3 fill-current" />
-                    <span>Resume Scroll</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause aria-hidden="true" className="h-3 w-3" />
-                    <span>Pause Scroll</span>
-                  </>
-                )}
-              </button>
             </div>
           </div>
         )}
