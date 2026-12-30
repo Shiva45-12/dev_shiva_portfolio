@@ -10,7 +10,7 @@ const blogsUrl = `${baseUrl}/blogs`;
 const contactUrl = `${baseUrl}/contact`;
 const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api').replace(/\/+$/, '');
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 const toAbsoluteUrl = (pathOrUrl) => {
   if (!pathOrUrl) return null;
@@ -30,12 +30,16 @@ export default async function sitemap() {
       url: homeUrl,
       changeFrequency: 'weekly',
       priority: 1,
+      images: [`${baseUrl}/og-image.png`],
     },
     {
       url: aboutUrl,
       changeFrequency: 'monthly',
       priority: 0.9,
-      images: [`${baseUrl}/shiva-vishwakarma-digicoders.png`],
+      images: [
+        `${baseUrl}/shiva-vishwakarma-digicoders.png`,
+        `${baseUrl}/assets/digicoders-building.jpg`,
+      ],
     },
     {
       url: projectsUrl,
@@ -51,6 +55,7 @@ export default async function sitemap() {
       url: contactUrl,
       changeFrequency: 'monthly',
       priority: 0.8,
+      images: [`${baseUrl}/og-image.png`],
     },
   ];
 
@@ -61,12 +66,12 @@ export default async function sitemap() {
 
   const [projectsResult, blogsResult] = await Promise.allSettled([
     fetch(`${apiBaseUrl}/projects`, {
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(10000),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(25000),
     }),
     fetch(`${apiBaseUrl}/blogs`, {
-      next: { revalidate: 3600 },
-      signal: AbortSignal.timeout(10000),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(25000),
     }),
   ]);
 
@@ -141,6 +146,7 @@ export default async function sitemap() {
     url: homeUrl,
     changeFrequency: 'weekly',
     priority: 1,
+    images: [`${baseUrl}/og-image.png`],
     ...(maxTimestamp > 0 ? { lastModified: new Date(maxTimestamp) } : {}),
   };
 
@@ -158,7 +164,7 @@ export default async function sitemap() {
     ...(latestBlogTimestamp > 0 ? { lastModified: new Date(latestBlogTimestamp) } : {}),
   };
 
-  return [
+  const allEntries = [
     homeEntry,
     staticEntries[1],
     projectsIndexEntry,
@@ -167,4 +173,11 @@ export default async function sitemap() {
     ...projectEntries,
     ...blogEntries,
   ];
+
+  const seenUrls = new Set();
+  return allEntries.filter((entry) => {
+    if (!entry?.url || seenUrls.has(entry.url)) return false;
+    seenUrls.add(entry.url);
+    return true;
+  });
 }
