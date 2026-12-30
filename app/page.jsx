@@ -1,4 +1,3 @@
-import process from 'node:process';
 import Navbar from '../src/components/Navbar';
 import Hero from '../src/components/Hero';
 import About from '../src/components/About';
@@ -10,35 +9,9 @@ import Education from '../src/components/Education';
 import Contact from '../src/components/Contact';
 import Footer from '../src/components/Footer';
 import { isPublishedProject } from '../src/utils/projectSeo';
+import { fetchInitialList } from '../src/utils/portfolioApi';
 
-export const dynamic = 'force-dynamic';
-
-const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api').replace(/\/+$/, '');
-
-async function fetchInitialList(endpoint) {
-  try {
-    const response = await fetch(`${apiBaseUrl}/${endpoint}`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(7000),
-    });
-
-    if (!response.ok) {
-      console.warn(`[SEO SSR] ${endpoint} returned HTTP ${response.status}; using client loading fallback.`);
-      return undefined;
-    }
-
-    const result = await response.json();
-    if (!Array.isArray(result?.data)) {
-      console.warn(`[SEO SSR] ${endpoint} response did not contain a data array; using client loading fallback.`);
-      return undefined;
-    }
-
-    return result.data;
-  } catch (error) {
-    console.warn(`[SEO SSR] Could not fetch ${endpoint}; using client loading fallback.`, error);
-    return undefined;
-  }
-}
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [initialSkills, fetchedProjects, fetchedTestimonials] = await Promise.all([

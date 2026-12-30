@@ -13,7 +13,7 @@
   }
 
   body {
-    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: var(--font-outfit), var(--font-jakarta), system-ui, sans-serif;
     background-color: #ffffff;
     color: #18181b;
     min-height: 100vh;
@@ -22,7 +22,7 @@
 }
 
 .font-handwriting {
-  font-family: 'Caveat', cursive;
+  font-family: var(--font-caveat), cursive;
 }
 
 /* Glass 3D Cubes */

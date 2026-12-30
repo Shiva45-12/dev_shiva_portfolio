@@ -1,5 +1,5 @@
-'use client';
-
+import Image from 'next/image';
+import Link from 'next/link';
 import {
   ArrowRight,
   Briefcase,
@@ -9,7 +9,6 @@ import {
   Mail,
   Globe,
 } from 'lucide-react';
-import Reveal from './Reveal';
 
 export default function About() {
   const personalInfo = [
@@ -69,7 +68,7 @@ export default function About() {
           {/* 1. PHOTO CARD WITH EXPERIENCE BADGE (Cols 1-3 on desktop) */}
           {/* ============================================================== */}
           <div className="lg:col-span-3 flex justify-center lg:justify-start">
-            <Reveal animation="zoom-in" duration={700} className="w-full max-w-[280px] sm:max-w-[300px]">
+            <div className="w-full max-w-[280px] sm:max-w-[300px]">
               <div className="relative w-full aspect-[4/5] rounded-[32px] sm:rounded-[36px] bg-gradient-to-br from-slate-100 via-slate-100/90 to-slate-200/70 border border-slate-200/90 shadow-[0_10px_35px_rgba(0,0,0,0.06)] overflow-hidden flex items-end justify-center group">
                 
                 {/* 3D Geometric Faceted Cube Graphic in Backdrop */}
@@ -84,10 +83,13 @@ export default function About() {
 
                 {/* Real Photo Cutout of Shiva */}
                 <div className="relative z-10 w-full h-full flex items-end justify-center overflow-hidden">
-                  <img
+                  <Image
                     src="/shiva-vishwakarma-digicoders.png"
-                    alt="Shiva Vishwakarma standing in a suit at the DigiCoders Technologies office"
-                    className="w-full h-full object-cover object-top drop-shadow-[0_15px_30px_rgba(0,0,0,0.18)] transition-transform duration-700 group-hover:scale-[1.02]"
+                    alt="Shiva Vishwakarma, Software Developer and MERN Stack Specialist in Lucknow at DigiCoder Technology Pvt. Ltd."
+                    fill
+                    sizes="(max-width: 1024px) 280px, 300px"
+                    quality={85}
+                    className="object-cover object-top drop-shadow-[0_15px_30px_rgba(0,0,0,0.18)] transition-transform duration-700 group-hover:scale-[1.02]"
                   />
                 </div>
 
@@ -103,7 +105,7 @@ export default function About() {
                 </div>
 
               </div>
-            </Reveal>
+            </div>
           </div>
 
           {/* ============================================================== */}
@@ -112,39 +114,47 @@ export default function About() {
           <div className="lg:col-span-3 flex flex-col items-start text-left gap-3.5 sm:gap-4">
             
             {/* Tagline with accent line */}
-            <Reveal animation="fade-up" delay={100}>
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-[2px] bg-zinc-900 rounded-full"></div>
-                <span className="text-xs sm:text-sm font-bold text-zinc-900 tracking-wide">
-                  About Me
-                </span>
-              </div>
-            </Reveal>
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-[2px] bg-zinc-900 rounded-full"></div>
+              <span className="text-xs sm:text-sm font-bold text-zinc-900 tracking-wide">
+                About Me
+              </span>
+            </div>
 
             {/* Main Section Heading */}
-            <Reveal animation="fade-up" delay={150}>
-              <h2 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[42px] font-black text-black tracking-tight leading-[1.12]">
-               Who Am I? | Software Developer
-              </h2>
-            </Reveal>
+            <h2 className="text-3xl sm:text-4xl lg:text-[38px] xl:text-[42px] font-black text-black tracking-tight leading-[1.12]">
+              Who Am I? | Software Developer
+            </h2>
 
             {/* Description Paragraph */}
-            <Reveal animation="fade-up" delay={200}>
-              <p className="text-xs sm:text-sm lg:text-[14px] text-zinc-600 leading-relaxed font-normal">
-               I am a Software Developer with 1.5+ years of experience in building modern web applications. I specialize in the MERN stack, including React.js, Node.js, Express.js and MongoDB, and also work with Next.js and Flutter to develop responsive, scalable and user-friendly digital solutions.
-              </p>
-            </Reveal>
+            <p className="text-xs sm:text-sm lg:text-[14px] text-zinc-600 leading-relaxed font-normal">
+              I am Shiva Vishwakarma, a Full Stack Software Developer in Lucknow working at{' '}
+              <a href="#experience" className="font-semibold text-zinc-900 underline decoration-slate-300 underline-offset-4 hover:decoration-black">
+                DigiCoder Technology Pvt. Ltd.
+              </a>{' '}
+              With 1.5+ years of hands-on experience in React.js, Next.js, Node.js, Express.js, MongoDB, NestJS, and Flutter, I build{' '}
+              <a href="#projects" className="font-semibold text-zinc-900 underline decoration-slate-300 underline-offset-4 hover:decoration-black">
+                custom web applications, e-commerce websites, ERP/CRM platforms, and admin dashboards
+              </a>
+              .
+            </p>
 
-            {/* CTA Button */}
-            <Reveal animation="fade-up" delay={250} className="pt-1">
-              <a
-                href="#skills"
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Link
+                href="/about"
                 className="inline-flex items-center gap-2 px-6 sm:px-7 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-black hover:bg-zinc-800 shadow-[0_4px_16px_rgba(0,0,0,0.2)] hover:shadow-[0_6px_22px_rgba(0,0,0,0.3)] hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer group"
               >
-                <span>Know More About Me</span>
+                <span>Read Full About</span>
                 <ArrowRight className="w-3.5 h-3.5 text-white group-hover:translate-x-1 transition-transform" />
+              </Link>
+              <a
+                href="#skills"
+                className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full text-xs sm:text-sm font-bold text-zinc-800 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors"
+              >
+                <span>Skills</span>
               </a>
-            </Reveal>
+            </div>
 
           </div>
 
@@ -152,7 +162,7 @@ export default function About() {
           {/* 3. PERSONAL DETAILS LIST (Cols 7-9 on desktop) */}
           {/* ============================================================== */}
           <div className="lg:col-span-3 flex flex-col justify-center items-start text-left gap-3.5 sm:gap-4 lg:border-l lg:border-slate-200/80 lg:pl-5 xl:pl-6">
-            <Reveal animation="fade-up" delay={200} className="w-full space-y-3.5 sm:space-y-4">
+            <div className="w-full space-y-3.5 sm:space-y-4">
               {personalInfo.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -180,14 +190,14 @@ export default function About() {
                   </div>
                 );
               })}
-            </Reveal>
+            </div>
           </div>
 
           {/* ============================================================== */}
           {/* 4. "MY INTERESTS" FROSTED CARD (Cols 10-12 on desktop) */}
           {/* ============================================================== */}
           <div className="lg:col-span-3 flex justify-center lg:justify-end">
-            <Reveal animation="zoom-in" delay={300} duration={700} className="w-full max-w-[320px]">
+            <div className="w-full max-w-[320px]">
               <div className="rounded-[32px] bg-white/95 shadow-[0_10px_35px_rgba(0,0,0,0.06)] border border-slate-200/80 p-5 sm:p-6 flex flex-col gap-4 text-left backdrop-blur-md">
                 
                 {/* Card Header with </> Code Bracket */}
@@ -203,7 +213,7 @@ export default function About() {
                   </div>
                 </div>
 
-                {/* 5 Interest Pills with target circle icons */}
+                {/* Interest Pills with target circle icons */}
                 <div className="flex flex-col gap-2 pt-1">
                   {interests.map((interest) => (
                     <div
@@ -224,7 +234,7 @@ export default function About() {
                 </div>
 
               </div>
-            </Reveal>
+            </div>
           </div>
 
         </div>

@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 import { ArrowUp } from 'lucide-react';
 
 export default function Footer() {
@@ -65,24 +66,35 @@ export default function Footer() {
           {/* LEFT: SV LOGO (Increased size, duplicate side text removed) */}
           {/* ============================================================== */}
           <div className="flex items-center">
-            <a
-              href="#home"
+            <Link
+              href="/"
               className="inline-flex items-center transition-transform duration-300 hover:scale-105"
             >
-              <img
+              <Image
                 src="/logo.png"
                 alt="Shiva Vishwakarma - Software Developer"
+                width={168}
+                height={56}
                 className="h-10 sm:h-12 md:h-14 w-auto object-contain"
               />
-            </a>
+            </Link>
           </div>
 
           {/* ============================================================== */}
-          {/* CENTER: COPYRIGHT */}
+          {/* CENTER: QUICK LINKS & COPYRIGHT */}
           {/* ============================================================== */}
-          <div className="text-center">
+          <div className="flex flex-col items-center gap-2 text-center">
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-zinc-600">
+              <Link href="/about" className="hover:text-black transition-colors">About</Link>
+              <Link href="/#skills" className="hover:text-black transition-colors">Skills</Link>
+              <Link href="/projects" className="hover:text-black transition-colors">Projects</Link>
+              <Link href="/blogs" className="hover:text-black transition-colors">Blog</Link>
+              <Link href="/#experience" className="hover:text-black transition-colors">Experience</Link>
+              <Link href="/#education" className="hover:text-black transition-colors">Education</Link>
+              <Link href="/contact" className="hover:text-black transition-colors">Contact</Link>
+            </nav>
             <p className="text-xs sm:text-[13px] text-zinc-600 font-normal">
-              © {new Date().getFullYear()} Shiva Vishwakarma. All Rights Reserved.
+              © {new Date().getFullYear()} Shiva Vishwakarma · Software &amp; MERN Stack Developer in Lucknow.
             </p>
           </div>
 

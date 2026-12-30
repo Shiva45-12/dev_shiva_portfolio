@@ -1,20 +1,16 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
   Mail,
   Phone,
   MapPin,
-  ArrowRight,
   CheckCircle2,
   AlertCircle,
   Loader2,
   Send,
   Sparkles,
   Clock,
-  Briefcase,
-  Github,
-  Linkedin,
 } from 'lucide-react';
 import Reveal from './Reveal';
 
@@ -100,7 +96,7 @@ export default function Contact() {
                     Let&apos;s Build Together
                   </h2>
                   <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed font-normal mt-2.5">
-                    Have an exciting project, technical challenge, or looking for a dedicated full-stack developer? Feel free to reach out anytime.
+                    Looking for a MERN Stack Developer in Lucknow or a Full Stack JavaScript Developer for custom web application, e-commerce, ERP/CRM, or admin dashboard development? Feel free to reach out anytime.
                   </p>
                 </div>
 
@@ -191,10 +187,11 @@ export default function Contact() {
                   {/* Row: Name and Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1.5 text-left">
+                      <label htmlFor="contact-name" className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1.5 text-left">
                         Your Name *
                       </label>
                       <input
+                        id="contact-name"
                         type="text"
                         name="name"
                         value={formData.name}
@@ -207,10 +204,11 @@ export default function Contact() {
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1.5 text-left">
+                      <label htmlFor="contact-email" className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1.5 text-left">
                         Email Address *
                       </label>
                       <input
+                        id="contact-email"
                         type="email"
                         name="email"
                         value={formData.email}
@@ -225,10 +223,11 @@ export default function Contact() {
 
                   {/* Message Field */}
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1.5 text-left">
+                    <label htmlFor="contact-message" className="block text-[11px] font-bold uppercase tracking-wider text-zinc-600 mb-1.5 text-left">
                       Message / Project Details *
                     </label>
                     <textarea
+                      id="contact-message"
                       name="message"
                       value={formData.message}
                       onChange={handleChange}

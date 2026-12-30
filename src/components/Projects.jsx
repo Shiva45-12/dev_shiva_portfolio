@@ -1,6 +1,8 @@
 'use client';
+/* global process */
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, FolderKanban } from 'lucide-react';
 import Reveal from './Reveal';
 import { getProjectSlug, isPublishedProject } from '../utils/projectSeo';
@@ -113,20 +115,27 @@ export default function Projects({ initialProjects }) {
 
             <Reveal animation="fade-up" delay={150}>
               <p className="mt-3 max-w-2xl text-sm sm:text-base text-zinc-600 leading-relaxed">
-                Explore full-stack websites, digital platforms, and mobile apps built with modern web technologies.
+                Explore real-world e-commerce websites, ERP and CRM software, admin dashboards, and custom web and mobile applications built with React, Next.js, Node.js, MongoDB, and Flutter.
               </p>
             </Reveal>
           </div>
 
-          <Reveal animation="fade-up" delay={200} className="shrink-0">
+          <Reveal animation="fade-up" delay={200} className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              href="/projects"
+              className="group inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-bold text-white shadow-[0_6px_20px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5 hover:bg-zinc-800 hover:shadow-[0_10px_26px_rgba(0,0,0,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+            >
+              <span>All Projects</span>
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
             <a
               href="https://github.com/Shiva45-12"
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-bold text-white shadow-[0_6px_20px_rgba(0,0,0,0.16)] transition-all hover:-translate-y-0.5 hover:bg-zinc-800 hover:shadow-[0_10px_26px_rgba(0,0,0,0.2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-zinc-900 shadow-2xs transition-all hover:-translate-y-0.5 hover:border-black"
             >
-              <span>View GitHub Profile</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <span>GitHub</span>
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
             </a>
           </Reveal>
         </div>
@@ -198,6 +207,8 @@ export default function Projects({ initialProjects }) {
                               <img
                                 src={imageSrc}
                                 alt={project.imageAlt || `${projectTitle} project preview`}
+                                width={640}
+                                height={320}
                                 loading={index < 3 ? 'eager' : 'lazy'}
                                 decoding="async"
                                 fetchPriority={index === 0 ? 'high' : undefined}

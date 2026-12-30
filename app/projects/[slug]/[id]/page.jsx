@@ -10,16 +10,18 @@ import {
 const siteUrl = 'https://www.shivavishwakarma.tech';
 const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api').replace(/\/+$/, '');
 
+export const revalidate = 300;
+
 const getProject = cache(async (id) => {
   const response = await fetch(`${apiBaseUrl}/projects/public/${encodeURIComponent(id)}`, {
-    cache: 'no-store',
-    signal: AbortSignal.timeout(5000),
+    next: { revalidate: 300 },
+    signal: AbortSignal.timeout(7000),
   });
 
   if (response.status === 404) {
     const listResponse = await fetch(`${apiBaseUrl}/projects`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(5000),
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(7000),
     });
 
     if (!listResponse.ok) {
@@ -138,7 +140,7 @@ export default async function ProjectDetailPage({ params }) {
         creator: {
           '@type': 'Person',
           name: 'Shiva Vishwakarma',
-          url: siteUrl,
+          url: `${siteUrl}/`,
         },
         inLanguage: 'en-IN',
         ...(project.createdAt ? { dateCreated: project.createdAt } : {}),
@@ -154,13 +156,13 @@ export default async function ProjectDetailPage({ params }) {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: siteUrl,
+            item: `${siteUrl}/`,
           },
           {
             '@type': 'ListItem',
             position: 2,
             name: 'Projects',
-            item: `${siteUrl}/#projects`,
+            item: `${siteUrl}/projects`,
           },
           {
             '@type': 'ListItem',
@@ -187,7 +189,7 @@ export default async function ProjectDetailPage({ params }) {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <a href="/#projects" className="font-medium hover:text-zinc-900">
+              <a href="/projects" className="font-medium hover:text-zinc-900">
                 Projects
               </a>
             </li>
@@ -254,7 +256,7 @@ export default async function ProjectDetailPage({ params }) {
             </a>
           )}
           <a
-            href="/#projects"
+            href="/projects"
             className="rounded-full border border-slate-300 px-5 py-3 text-sm font-bold text-zinc-800 transition-colors hover:border-zinc-900 hover:text-black"
           >
             Back to all projects

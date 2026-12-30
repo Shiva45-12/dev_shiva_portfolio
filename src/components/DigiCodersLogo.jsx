@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 /**
  * Official DigiCoders Technologies (P) Ltd. logo using the real brand image
  * clipped cleanly into a circle to remove outer square corners.
@@ -11,12 +13,13 @@ export function DigiCodersLogo({ variant = 'light', className = 'w-44 h-44' }) {
         isDark ? 'bg-[#0B0B0F]' : 'bg-white'
       } ${className}`}
     >
-      <img
+      <Image
         src="/assets/digicoders-real-logo.jpg"
-        alt="DigiCoders Technologies (P) Ltd. logo"
-        loading="lazy"
-        decoding="async"
-        className="h-full w-full rounded-full object-cover scale-[1.01]"
+        alt="DigiCoder Technology Pvt. Ltd. logo"
+        fill
+        sizes="(max-width: 640px) 160px, 180px"
+        quality={85}
+        className="rounded-full object-cover scale-[1.01]"
       />
     </div>
   );

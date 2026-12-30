@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import {
   Award,
   BookOpen,
@@ -217,14 +218,15 @@ export default function Education() {
                   {EDUCATION_ITEMS.map((item, idx) => {
                     const isCurrent = idx === selectedIndex;
                     return (
-                      <img
+                      <Image
                         key={item.id}
                         src={item.image}
                         alt={item.imageAlt}
-                        loading={idx === 0 ? 'eager' : 'lazy'}
-                        decoding="async"
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 480px"
+                        quality={82}
                         aria-hidden={!isCurrent}
-                        className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${item.imagePosition} ${
+                        className={`object-cover transition-all duration-500 ${item.imagePosition} ${
                           isCurrent ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-[1.02] z-0 pointer-events-none'
                         }`}
                       />

@@ -1,21 +1,45 @@
+import { Caveat, Outfit, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-outfit',
+  display: 'swap',
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
+
+const caveat = Caveat({
+  subsets: ['latin'],
+  weight: ['600', '700'],
+  variable: '--font-caveat',
+  display: 'swap',
+});
+
 const siteUrl = 'https://www.shivavishwakarma.tech';
+const homeUrl = `${siteUrl}/`;
+const siteTitle = 'Shiva Vishwakarma | Software & MERN Stack Developer in Lucknow';
 const siteDescription =
-  'Shiva Vishwakarma is a software developer in Lucknow, India, specializing in MERN stack, React, Next.js, Node.js and MongoDB. Explore his projects and skills.';
+  'Shiva Vishwakarma is a Software Developer in Lucknow, India, specializing in MERN Stack, React, Next.js, Node.js and building modern web applications.';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Shiva Vishwakarma | Software Developer & MERN Stack Specialist',
+    default: siteTitle,
     template: '%s | Shiva Vishwakarma',
   },
   description: siteDescription,
   authors: [
     {
       name: 'Shiva Vishwakarma',
-      url: 'https://github.com/Shiva45-12',
+      url: homeUrl,
     },
   ],
   creator: 'Shiva Vishwakarma',
@@ -26,30 +50,30 @@ export const metadata = {
     telephone: false,
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: homeUrl,
   },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
-    url: siteUrl,
-    title: 'Shiva Vishwakarma | Software Developer & MERN Stack Specialist',
+    url: homeUrl,
+    title: siteTitle,
     description: siteDescription,
     siteName: 'Shiva Vishwakarma Portfolio',
     images: [
       {
-        url: '/3DLogo.png',
-        width: 2172,
-        height: 724,
-        alt: 'Shiva Vishwakarma - Software Developer Portfolio',
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Shiva Vishwakarma - Software Developer & MERN Stack Specialist in Lucknow',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shiva Vishwakarma | Software Developer & MERN Stack Specialist',
+    title: siteTitle,
     description: siteDescription,
     creator: '@Shiva_45_12',
-    images: ['/3DLogo.png'],
+    images: ['/og-image.png'],
   },
   robots: {
     index: true,
@@ -64,11 +88,11 @@ export const metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.png?v=2', type: 'image/png' },
-      { url: '/favicon.ico?v=2' },
+      { url: '/favicon.png?v=3', type: 'image/png', sizes: '192x192' },
+      { url: '/favicon.ico?v=3' },
     ],
-    shortcut: '/favicon.png?v=2',
-    apple: '/favicon.png?v=2',
+    shortcut: '/favicon.png?v=3',
+    apple: [{ url: '/apple-touch-icon.png?v=3', sizes: '180x180', type: 'image/png' }],
   },
 };
 
@@ -88,12 +112,22 @@ const structuredData = {
       '@type': 'Person',
       '@id': `${siteUrl}/#person`,
       name: 'Shiva Vishwakarma',
-      alternateName: ['Shiva', 'Shiva Developer', 'Shiva Vishwakarma MERN'],
+      alternateName: ['Shiva Vishwakarma Developer', 'Shiva Vishwakarma MERN Stack Developer'],
       jobTitle: 'Software Developer & MERN Stack Specialist',
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: 'MERN Stack Developer',
+        occupationLocation: {
+          '@type': 'City',
+          name: 'Lucknow',
+        },
+        skills:
+          'HTML, CSS, JavaScript, React.js, Next.js, Node.js, Express.js, MongoDB, Tailwind CSS, NestJS, Flutter',
+      },
       description:
-        'Passionate Software Developer and MERN Stack Specialist based in Lucknow, India, crafting high-performance web applications with React, Next.js, Node.js, Express, MongoDB, and Tailwind CSS.',
-      url: siteUrl,
-      image: `${siteUrl}/shiva-vishwakarma-digicoders.png`,
+        'Shiva Vishwakarma is a Software Developer and MERN Stack Specialist in Lucknow, Uttar Pradesh, India, building custom web applications, e-commerce platforms, ERP/CRM dashboards, and REST APIs with React.js, Next.js, Node.js, Express.js, MongoDB, NestJS, and Flutter.',
+      url: homeUrl,
+      image: `${siteUrl}/og-image.png`,
       email: 'mailto:sv575014@gmail.com',
       telephone: '+918112580707',
       address: {
@@ -112,7 +146,8 @@ const structuredData = {
       ],
       worksFor: {
         '@type': 'Organization',
-        name: 'DigiCoders Technologies Pvt. Ltd.',
+        name: 'DigiCoder Technology Pvt. Ltd.',
+        alternateName: 'DigiCoders Technologies (P) Ltd.',
         url: 'https://digicoders.in',
       },
       alumniOf: [
@@ -126,6 +161,8 @@ const structuredData = {
         },
       ],
       knowsAbout: [
+        'HTML5',
+        'CSS3',
         'JavaScript',
         'TypeScript',
         'React.js',
@@ -133,26 +170,25 @@ const structuredData = {
         'Node.js',
         'Express.js',
         'MongoDB',
+        'NestJS',
         'Flutter',
-        'Dart',
         'Tailwind CSS',
-        'RESTful APIs',
-        'Full Stack Development',
-        'MERN Stack Architecture',
-        'HTML5',
-        'CSS3',
-        'Git & GitHub',
         'Redux Toolkit',
-        'Web Performance & SEO',
+        'REST API Development',
+        'Custom Web Application Development',
+        'Ecommerce Website Development',
+        'Admin Dashboard Development',
+        'ERP Software Development',
+        'CRM Software Development',
+        'Responsive Website Development',
       ],
     },
     {
       '@type': 'WebSite',
       '@id': `${siteUrl}/#website`,
-      url: siteUrl,
+      url: homeUrl,
       name: 'Shiva Vishwakarma Portfolio',
-      description:
-        'Official personal portfolio of Shiva Vishwakarma - Software Developer & MERN Stack Specialist.',
+      description: siteDescription,
       publisher: {
         '@id': `${siteUrl}/#person`,
       },
@@ -161,8 +197,8 @@ const structuredData = {
     {
       '@type': 'ProfilePage',
       '@id': `${siteUrl}/#profilepage`,
-      url: siteUrl,
-      name: 'Shiva Vishwakarma - Software Developer Profile',
+      url: homeUrl,
+      name: siteTitle,
       mainEntity: {
         '@id': `${siteUrl}/#person`,
       },
@@ -174,20 +210,9 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className="scroll-smooth"
+      className={`scroll-smooth ${outfit.variable} ${jakarta.variable} ${caveat.variable}`}
     >
       <head>
-        {/* Google Fonts CDN Links */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-        {/* Explicit Favicon Links with Cache-Busting */}
-        <link rel="icon" type="image/png" href="/favicon.png?v=2" />
-        <link rel="shortcut icon" href="/favicon.png?v=2" />
-        <link rel="apple-touch-icon" href="/favicon.png?v=2" />
         {/* JSON-LD Structured Data */}
         <script
           type="application/ld+json"

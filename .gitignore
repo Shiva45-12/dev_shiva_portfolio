@@ -1,6 +1,8 @@
 # Next.js build output
 .next/
 .next
+.next-dev/
+.next-dev
 out/
 build/
 

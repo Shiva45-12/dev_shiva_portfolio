@@ -407,7 +407,7 @@ export default function Skills({ initialSkills }) {
           </h2>
 
           <p className="mx-auto mt-3.5 max-w-xl text-sm leading-relaxed text-zinc-600 sm:text-[15px]">
-            A comprehensive set of technologies and tools I work with to build modern web and mobile applications.
+            My Full Stack JavaScript, MERN Stack, and mobile toolkit including React.js, Next.js, Node.js, Express.js, MongoDB, NestJS, Tailwind CSS, and Flutter for custom web apps and REST API development.
           </p>
         </header>
 

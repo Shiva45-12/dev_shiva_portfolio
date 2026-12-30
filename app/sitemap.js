@@ -1,10 +1,16 @@
 import process from 'node:process';
 import { getProjectSlug, isPublishedProject, resolveProjectImage } from '../src/utils/projectSeo';
+import { getBlogSlug, isPublishedBlog, resolveBlogImage } from '../src/utils/blogUtils';
 
 const baseUrl = 'https://www.shivavishwakarma.tech';
+const homeUrl = `${baseUrl}/`;
+const aboutUrl = `${baseUrl}/about`;
+const projectsUrl = `${baseUrl}/projects`;
+const blogsUrl = `${baseUrl}/blogs`;
+const contactUrl = `${baseUrl}/contact`;
 const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api').replace(/\/+$/, '');
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 const toAbsoluteUrl = (pathOrUrl) => {
   if (!pathOrUrl) return null;
@@ -19,63 +25,146 @@ const toAbsoluteUrl = (pathOrUrl) => {
 };
 
 export default async function sitemap() {
-  const defaultEntries = [
+  const staticEntries = [
     {
-      url: baseUrl,
+      url: homeUrl,
       changeFrequency: 'weekly',
       priority: 1,
     },
+    {
+      url: aboutUrl,
+      changeFrequency: 'monthly',
+      priority: 0.9,
+      images: [`${baseUrl}/shiva-vishwakarma-digicoders.png`],
+    },
+    {
+      url: projectsUrl,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: blogsUrl,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: contactUrl,
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
   ];
 
-  try {
-    const response = await fetch(`${apiBaseUrl}/projects`, {
-      cache: 'no-store',
+  let latestProjectTimestamp = 0;
+  let latestBlogTimestamp = 0;
+  let projectEntries = [];
+  let blogEntries = [];
+
+  const [projectsResult, blogsResult] = await Promise.allSettled([
+    fetch(`${apiBaseUrl}/projects`, {
+      next: { revalidate: 3600 },
       signal: AbortSignal.timeout(10000),
-    });
+    }),
+    fetch(`${apiBaseUrl}/blogs`, {
+      next: { revalidate: 3600 },
+      signal: AbortSignal.timeout(10000),
+    }),
+  ]);
 
-    if (!response.ok) {
-      throw new Error(`Projects endpoint returned HTTP ${response.status}`);
+  if (projectsResult.status === 'fulfilled' && projectsResult.value.ok) {
+    try {
+      const result = await projectsResult.value.json();
+      if (Array.isArray(result?.data)) {
+        projectEntries = result.data
+          .filter(isPublishedProject)
+          .filter((project) => project._id || project.id)
+          .map((project) => {
+            const lastModified = project.updatedAt ? new Date(project.updatedAt) : null;
+            const hasValidDate = lastModified && Number.isFinite(lastModified.getTime());
+            if (hasValidDate && lastModified.getTime() > latestProjectTimestamp) {
+              latestProjectTimestamp = lastModified.getTime();
+            }
+
+            const id = project._id || project.id;
+            const imageUrl = toAbsoluteUrl(resolveProjectImage(project));
+
+            return {
+              url: `${baseUrl}/projects/${getProjectSlug(project)}/${encodeURIComponent(id)}`,
+              changeFrequency: 'monthly',
+              priority: 0.7,
+              ...(hasValidDate ? { lastModified } : {}),
+              ...(imageUrl ? { images: [imageUrl] } : {}),
+            };
+          });
+      }
+    } catch (error) {
+      console.warn('[SEO Sitemap] Could not parse projects payload:', error);
     }
-
-    const result = await response.json();
-    if (!Array.isArray(result?.data)) {
-      throw new Error('Projects endpoint did not return a data array');
-    }
-
-    let latestTimestamp = 0;
-
-    const projectEntries = result.data
-      .filter(isPublishedProject)
-      .filter((project) => project._id || project.id)
-      .map((project) => {
-        const lastModified = project.updatedAt ? new Date(project.updatedAt) : null;
-        const hasValidDate = lastModified && Number.isFinite(lastModified.getTime());
-        if (hasValidDate && lastModified.getTime() > latestTimestamp) {
-          latestTimestamp = lastModified.getTime();
-        }
-
-        const id = project._id || project.id;
-        const imageUrl = toAbsoluteUrl(resolveProjectImage(project));
-
-        return {
-          url: `${baseUrl}/projects/${getProjectSlug(project)}/${encodeURIComponent(id)}`,
-          changeFrequency: 'monthly',
-          priority: 0.7,
-          ...(hasValidDate ? { lastModified } : {}),
-          ...(imageUrl ? { images: [imageUrl] } : {}),
-        };
-      });
-
-    const homeEntry = {
-      url: baseUrl,
-      changeFrequency: 'weekly',
-      priority: 1,
-      ...(latestTimestamp > 0 ? { lastModified: new Date(latestTimestamp) } : {}),
-    };
-
-    return [homeEntry, ...projectEntries];
-  } catch (error) {
-    console.warn('[SEO Sitemap] Could not load published projects for sitemap:', error);
-    return defaultEntries;
+  } else {
+    console.warn('[SEO Sitemap] Projects endpoint unavailable for sitemap.');
   }
+
+  if (blogsResult.status === 'fulfilled' && blogsResult.value.ok) {
+    try {
+      const result = await blogsResult.value.json();
+      if (Array.isArray(result?.data)) {
+        blogEntries = result.data
+          .filter(isPublishedBlog)
+          .map((blog) => {
+            const dateCandidate = blog.updatedAt || blog.publishedAt || blog.createdAt;
+            const lastModified = dateCandidate ? new Date(dateCandidate) : null;
+            const hasValidDate = lastModified && Number.isFinite(lastModified.getTime());
+            if (hasValidDate && lastModified.getTime() > latestBlogTimestamp) {
+              latestBlogTimestamp = lastModified.getTime();
+            }
+
+            const imageUrl = toAbsoluteUrl(resolveBlogImage(blog));
+
+            return {
+              url: `${baseUrl}/blogs/${encodeURIComponent(getBlogSlug(blog))}`,
+              changeFrequency: 'weekly',
+              priority: 0.8,
+              ...(hasValidDate ? { lastModified } : {}),
+              ...(imageUrl ? { images: [imageUrl] } : {}),
+            };
+          });
+      }
+    } catch (error) {
+      console.warn('[SEO Sitemap] Could not parse blogs payload:', error);
+    }
+  } else {
+    console.warn('[SEO Sitemap] Blogs endpoint unavailable for sitemap.');
+  }
+
+  const maxTimestamp = Math.max(latestProjectTimestamp, latestBlogTimestamp);
+
+  const homeEntry = {
+    url: homeUrl,
+    changeFrequency: 'weekly',
+    priority: 1,
+    ...(maxTimestamp > 0 ? { lastModified: new Date(maxTimestamp) } : {}),
+  };
+
+  const projectsIndexEntry = {
+    url: projectsUrl,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+    ...(latestProjectTimestamp > 0 ? { lastModified: new Date(latestProjectTimestamp) } : {}),
+  };
+
+  const blogsIndexEntry = {
+    url: blogsUrl,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+    ...(latestBlogTimestamp > 0 ? { lastModified: new Date(latestBlogTimestamp) } : {}),
+  };
+
+  return [
+    homeEntry,
+    staticEntries[1],
+    projectsIndexEntry,
+    blogsIndexEntry,
+    staticEntries[4],
+    ...projectEntries,
+    ...blogEntries,
+  ];
 }

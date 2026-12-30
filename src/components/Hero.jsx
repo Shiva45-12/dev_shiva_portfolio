@@ -2,6 +2,7 @@
 /* global process */
 
 import React from 'react';
+import Image from 'next/image';
 import { ArrowRight, Download } from 'lucide-react';
 import shivaImg from '../assets/shiva.png';
 import heroLightBg from '../assets/hero-light-bg.jpg';
@@ -84,12 +85,14 @@ export default function Hero() {
       {/* ============================================================== */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
         {/* Photorealistic 3D Claymorphic Fluid Wave Backdrop */}
-        <img
-          src={heroLightBg?.src || heroLightBg}
+        <Image
+          src={heroLightBg}
           alt=""
-          fetchPriority="high"
-          loading="eager"
-          className="w-full h-full object-cover object-center opacity-90 transition-opacity duration-300"
+          fill
+          priority
+          sizes="100vw"
+          quality={80}
+          className="object-cover object-center opacity-90 transition-opacity duration-300"
         />
 
         {/* Soft Ambient Claymorphic Shapes & Highlights */}
@@ -111,20 +114,18 @@ export default function Hero() {
            
 
             {/* Main Hero Heading */}
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               <p className="text-xl sm:text-2xl lg:text-2xl xl:text-3xl font-semibold text-zinc-800 tracking-tight">
-  Hello, I'm
-</p>
+                Hello, I&apos;m
+              </p>
               <h1 className="text-3xl sm:text-5xl lg:text-[42px] xl:text-[54px] 2xl:text-[62px] font-black text-black tracking-tight leading-[1.08] whitespace-normal">
-                Shiva Vishwakarma<span aria-hidden="true" className="font-light text-zinc-950 animate-pulse ml-0.5">|</span>
+                <span>Shiva Vishwakarma</span>
+                <span aria-hidden="true" className="font-light text-zinc-950 animate-pulse ml-0.5">|</span>
+                <span className="mt-2.5 flex items-center justify-center lg:justify-start gap-3 sm:gap-4 text-lg sm:text-xl lg:text-xl xl:text-2xl font-extrabold text-zinc-950 tracking-tight">
+                  <span>– Software Developer &amp; MERN Stack Specialist</span>
+                  <span aria-hidden="true" className="h-[2px] w-14 sm:w-20 bg-zinc-300 rounded-full shrink-0" />
+                </span>
               </h1>
-            </div>
-
-            {/* Subheading / Role with Accent Horizontal Line */}
-            <div className="flex items-center gap-3 sm:gap-4">
-              <span className="text-lg sm:text-xl lg:text-xl xl:text-2xl font-extrabold text-zinc-950 tracking-tight">
-MERN Stack & Full Stack Developer              </span>
-              <div className="h-[2px] w-14 sm:w-20 bg-zinc-300 rounded-full"></div>
             </div>
 
             {/* MOBILE ONLY: Shiva Portrait Cutout */}
@@ -132,11 +133,12 @@ MERN Stack & Full Stack Developer              </span>
               <div className="w-full max-w-[290px] xs:max-w-[320px] relative">
                 <div className="relative w-full aspect-[4/5] flex items-end justify-center select-none">
                   <div className="absolute inset-x-4 bottom-3 top-8 rounded-full bg-gradient-to-b from-white/80 to-slate-200/50 -z-10 shadow-lg"></div>
-                  <img
-                    src={shivaImg?.src || shivaImg}
-                    alt="Shiva Vishwakarma - Software Developer"
-                    fetchPriority="high"
-                    loading="eager"
+                  <Image
+                    src={shivaImg}
+                    alt="Shiva Vishwakarma - Software Developer & MERN Stack Specialist in Lucknow"
+                    priority
+                    sizes="290px"
+                    quality={85}
                     className="w-auto h-[95%] object-contain drop-shadow-[0_12px_25px_rgba(0,0,0,0.18)]"
                   />
                   {/* Mobile Calligraphy Badge */}
@@ -151,7 +153,7 @@ MERN Stack & Full Stack Developer              </span>
 
             {/* Short Bio */}
             <p className="text-xs sm:text-sm lg:text-[14px] xl:text-[15px] text-zinc-600 font-normal leading-relaxed max-w-lg lg:max-w-xl">
-              Building responsive and scalable web applications using React, Next.js, Node.js, Express.js, MongoDB and Flutter. I enjoy turning ideas into user-friendly digital products.
+              Full Stack JavaScript Developer in Lucknow, India, building custom web applications, e-commerce websites, ERP/CRM dashboards, and REST APIs with React.js, Next.js, Node.js, Express.js, MongoDB, NestJS, and Flutter.
             </p>
 
             {/* Dual Action Buttons */}
@@ -214,11 +216,12 @@ MERN Stack & Full Stack Developer              </span>
 
               {/* Shiva Cutout Photo */}
               <div className="relative z-20 w-full h-full flex items-end justify-center overflow-visible">
-                <img
-                  src={shivaImg?.src || shivaImg}
-                  alt="Shiva Vishwakarma - Software Developer"
-                  fetchPriority="high"
-                  loading="eager"
+                <Image
+                  src={shivaImg}
+                  alt="Shiva Vishwakarma - Software Developer & MERN Stack Specialist in Lucknow"
+                  priority
+                  sizes="(max-width: 1280px) 380px, 460px"
+                  quality={85}
                   className="w-auto h-full shrink-0 max-w-none object-contain lg:translate-y-6 drop-shadow-[0_16px_30px_rgba(0,0,0,0.18)] filter contrast-[1.03] transition-transform duration-700 ease-out hover:scale-[1.01]"
                 />
               </div>

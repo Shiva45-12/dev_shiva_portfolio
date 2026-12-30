@@ -1,11 +1,15 @@
 'use client';
+/* global process */
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Download, Menu, X, Home, ArrowUpRight, Send } from 'lucide-react';
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('home');
   const [isScrolled, setIsScrolled] = useState(false);
   const [cvDownloadUrl, setCvDownloadUrl] = useState('/Shiva_Vishwakarma_Resume.pdf');
 
@@ -27,34 +31,26 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: 'Home', href: '#home', hasIcon: true },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Reviews', href: '#testimonials' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'Home', href: '/', hasIcon: true },
+    { name: 'About', href: '/about' },
+    { name: 'Projects', href: '/projects' },
+    { name: 'Blog', href: '/blogs' },
   ];
+
+  const isRouteActive = (href) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
-
-      const sections = ['home', 'about', 'skills', 'projects', 'testimonials', 'experience', 'education', 'contact'];
-      const scrollPos = window.scrollY + 180;
-
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sections[i]);
-          break;
-        }
-      }
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const isContactActive = isRouteActive('/contact');
 
   return (
     <header
@@ -70,32 +66,37 @@ export default function Navbar() {
           {/* ============================================================== */}
           {/* LEFT: BRAND PILL CAPSULE (Logo + Shiva Vishwakarma + Software Developer) */}
           {/* ============================================================== */}
-          <a
-            href="#home"
+          <Link
+            href="/"
             className="group inline-flex items-center select-none cursor-pointer"
           >
             <div className="rounded-full bg-white/95 hover:bg-white shadow-[0_2px_14px_rgba(0,0,0,0.07)] border border-slate-200/80 px-3.5 sm:px-4 py-1.5 flex items-center transition-all duration-300 hover:shadow-[0_4px_18px_rgba(0,0,0,0.1)] hover:scale-[1.01]">
-              <img
+              <Image
                 src="/logo.png"
                 alt="Shiva Vishwakarma - Software Developer"
+                width={144}
+                height={48}
+                priority
                 className="h-6 sm:h-7 md:h-8 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.01]"
               />
             </div>
-          </a>
+          </Link>
 
           {/* ============================================================== */}
           {/* CENTER: FLOATING NAVIGATION LINKS PILL CAPSULE */}
           {/* ============================================================== */}
-          <nav className="hidden lg:flex items-center rounded-full bg-white/95 shadow-[0_2px_18px_rgba(0,0,0,0.07)] border border-slate-200/80 p-1 gap-1 select-none backdrop-blur-md">
+          <nav
+            aria-label="Primary navigation"
+            className="hidden lg:flex items-center rounded-full bg-white/95 shadow-[0_2px_18px_rgba(0,0,0,0.07)] border border-slate-200/80 p-1 gap-1 select-none backdrop-blur-md"
+          >
             {navLinks.map((link) => {
-              const linkId = link.href.replace('#', '');
-              const isActive = activeSection === linkId || activeSection === link.name.toLowerCase();
+              const isActive = isRouteActive(link.href);
               return (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
-                  onClick={() => setActiveSection(linkId)}
-                  className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm transition-all duration-300 cursor-pointer ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`inline-flex items-center justify-center px-4 py-1.5 rounded-full text-xs sm:text-sm transition-all duration-300 cursor-pointer ${
                     isActive
                       ? 'bg-black text-white font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.25)]'
                       : 'text-zinc-700 hover:text-black font-medium hover:bg-zinc-100/80'
@@ -109,7 +110,7 @@ export default function Navbar() {
                     />
                   )}
                   <span>{link.name}</span>
-                </a>
+                </Link>
               );
             })}
           </nav>
@@ -119,22 +120,28 @@ export default function Navbar() {
           {/* ============================================================== */}
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Desktop / Tablet Contact Me */}
-            <a
-              href="#contact"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-black hover:bg-zinc-800 shadow-[0_2px_12px_rgba(0,0,0,0.18)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.25)] transition-all duration-200 group cursor-pointer"
+            <Link
+              href="/contact"
+              aria-current={isContactActive ? 'page' : undefined}
+              className={`hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-semibold text-white bg-black hover:bg-zinc-800 shadow-[0_2px_12px_rgba(0,0,0,0.18)] hover:shadow-[0_4px_16px_rgba(0,0,0,0.25)] transition-all duration-200 group cursor-pointer ${
+                isContactActive ? 'ring-2 ring-zinc-900 ring-offset-2' : ''
+              }`}
             >
               <span>Contact Me</span>
               <Send className="w-3.5 h-3.5 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
-            </a>
+            </Link>
 
             {/* Mobile Contact Me (Compact Pill) */}
-            <a
-              href="#contact"
-              className="inline-flex sm:hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-black shadow-md cursor-pointer"
+            <Link
+              href="/contact"
+              aria-current={isContactActive ? 'page' : undefined}
+              className={`inline-flex sm:hidden items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-black shadow-md cursor-pointer ${
+                isContactActive ? 'ring-2 ring-zinc-900 ring-offset-1' : ''
+              }`}
             >
               <span>Contact</span>
               <Send className="w-3 h-3 text-white" />
-            </a>
+            </Link>
 
             {/* Mobile Hamburger Toggle Button */}
             <button
@@ -157,16 +164,13 @@ export default function Navbar() {
           <div className="rounded-3xl bg-white/95 backdrop-blur-2xl border border-slate-200 shadow-2xl p-4 text-left transition-all duration-300">
             <div className="flex flex-col gap-1">
               {navLinks.map((link) => {
-                const linkId = link.href.replace('#', '');
-                const isActive = activeSection === linkId || activeSection === link.name.toLowerCase();
+                const isActive = isRouteActive(link.href);
                 return (
-                  <a
+                  <Link
                     key={link.name}
                     href={link.href}
-                    onClick={() => {
-                      setActiveSection(linkId);
-                      setIsOpen(false);
-                    }}
+                    aria-current={isActive ? 'page' : undefined}
+                    onClick={() => setIsOpen(false)}
                     className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-sm transition-all ${
                       isActive
                         ? 'bg-black text-white font-semibold shadow-md'
@@ -180,19 +184,20 @@ export default function Navbar() {
                       <span>{link.name}</span>
                     </div>
                     <ArrowUpRight className={`w-3.5 h-3.5 ${isActive ? 'text-white' : 'text-zinc-400'}`} />
-                  </a>
+                  </Link>
                 );
               })}
 
               <div className="pt-2 mt-1 border-t border-slate-200 flex flex-col gap-2">
-                <a
-                  href="#contact"
+                <Link
+                  href="/contact"
+                  aria-current={isContactActive ? 'page' : undefined}
                   onClick={() => setIsOpen(false)}
                   className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl text-sm font-semibold text-white bg-black hover:bg-zinc-800 shadow-md cursor-pointer"
                 >
                   <span>Contact Me</span>
                   <Send className="w-3.5 h-3.5 text-white" />
-                </a>
+                </Link>
                 <a
                   href={cvDownloadUrl}
                   download="Shiva_Vishwakarma_Resume.pdf"

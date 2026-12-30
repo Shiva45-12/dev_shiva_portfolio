@@ -23,47 +23,47 @@ export default function Experience() {
   const experienceItems = [
     {
       id: 'exp-mern',
-      company: 'DigiCoders Technologies (P) Ltd.',
-      location: 'Lucknow, India',
+      company: 'DigiCoder Technology Pvt. Ltd.',
+      location: 'Lucknow, Uttar Pradesh, India',
       role: 'MERN Stack Developer',
       period: 'Jun 2025 – Present',
       summary:
-        'Developed and maintained scalable web applications using React.js, Node.js & MongoDB. Worked on multiple projects including e-commerce, ERP and admin dashboards.',
+        'Developing custom web applications, e-commerce websites, ERP/CRM software, and admin dashboards using React.js, Next.js, Node.js, Express.js, and MongoDB.',
       logoType: 'light',
       highlights: [
         'Engineered full-stack client web applications with React.js, Next.js, Node.js, and MongoDB.',
-        'Built admin panels, RESTful APIs, authentication flows, and Cloudinary media pipelines.',
-        'Collaborated with cross-functional frontend and Flutter mobile teams for production releases.',
+        'Built admin panels, REST APIs, JWT authentication flows, and Cloudinary media pipelines.',
+        'Collaborated with frontend and Flutter mobile app teams on responsive production releases.',
       ],
       stack: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB'],
     },
     {
       id: 'exp-intern',
-      company: 'DigiCoders Technologies (P) Ltd.',
-      location: 'Lucknow, India',
+      company: 'DigiCoder Technology Pvt. Ltd.',
+      location: 'Lucknow, Uttar Pradesh, India',
       role: 'Full Stack Web Development (Intern)',
       period: 'May 2025 – Jun 2025',
       summary:
-        'Trained in modern web technologies including React.js, Node.js & MongoDB. Built real-world projects and enhanced development skills.',
+        'Trained in full-stack JavaScript with React.js, Node.js, Express.js, and MongoDB while contributing to live responsive websites and backend APIs.',
       logoType: 'dark',
       highlights: [
-        'Built interactive frontend modules with React, Tailwind CSS, and state management.',
-        'Developed backend CRUD APIs and connected databases with Express.js and MongoDB.',
+        'Built interactive frontend modules with React, Tailwind CSS, and Redux state management.',
+        'Developed RESTful CRUD APIs and connected databases with Express.js and MongoDB.',
       ],
       stack: ['React.js', 'Node.js', 'MongoDB', 'Tailwind CSS'],
     },
     {
       id: 'exp-summer',
-      company: 'DigiCoders Summer Training',
-      location: 'Lucknow, India',
+      company: 'DigiCoder Summer Training',
+      location: 'Lucknow, Uttar Pradesh, India',
       role: 'Web Development Internship',
       period: 'May 2024 – Jun 2024',
       summary:
-        'Learned core concepts of web development and worked on small projects during the internship.',
+        'Learned core concepts of responsive website development and built real-world web modules during summer training.',
       logoType: 'training',
       highlights: [
         'Mastered HTML5, CSS3, JavaScript fundamentals, and responsive UI layout patterns.',
-        'Completed hands-on mini projects and team code reviews.',
+        'Completed hands-on web projects and team code reviews.',
       ],
       stack: ['HTML5', 'CSS3', 'JavaScript', 'Bootstrap'],
     },
@@ -251,7 +251,7 @@ export default function Experience() {
             </h3>
 
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-600">
-              I have worked with modern technologies and contributed to real-world projects in the software industry.
+              Working as a Software Developer &amp; MERN Stack Developer in Lucknow, building production e-commerce websites, ERP/CRM systems, and custom web applications.
             </p>
 
             {/* Centered Crisp Vector DigiCoders Logo */}
@@ -268,9 +268,9 @@ export default function Experience() {
               </span>
               <div className="min-w-0">
                 <p className="truncate text-xs font-bold text-zinc-900 sm:text-[13px]">
-                  DigiCoders Technologies (P) Ltd.
+                  DigiCoder Technology Pvt. Ltd.
                 </p>
-                <p className="text-[11px] font-medium text-slate-500">Lucknow, India</p>
+                <p className="text-[11px] font-medium text-slate-500">Lucknow, Uttar Pradesh</p>
               </div>
             </div>
 
