@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { Calendar, Clock, Search, ArrowUpRight, BookOpen } from 'lucide-react';
 import {
   formatBlogDate,
+  formatBlogReadTime,
   getBlogSlug,
   isPublishedBlog,
   resolveBlogImage,
@@ -21,12 +22,10 @@ export default function BlogsList({ initialBlogs }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
 
   useEffect(() => {
-    if (Array.isArray(initialBlogs)) return;
-
     let active = true;
     const loadBlogs = async () => {
       try {
-        const res = await fetch(`${API_URL}/blogs`);
+        const res = await fetch(`${API_URL}/blogs`, { cache: 'no-store' });
         const data = await res.json();
         if (active && res.ok && Array.isArray(data?.data)) {
           setBlogs(data.data.filter(isPublishedBlog));
@@ -42,7 +41,7 @@ export default function BlogsList({ initialBlogs }) {
     return () => {
       active = false;
     };
-  }, [initialBlogs]);
+  }, []);
 
   const categories = useMemo(() => {
     const set = new Set(['All']);
@@ -170,7 +169,7 @@ export default function BlogsList({ initialBlogs }) {
             const slug = getBlogSlug(blog);
             const coverSrc = resolveBlogImage(blog);
             const dateLabel = formatBlogDate(blog.publishedAt || blog.createdAt);
-            const readTimeLabel = blog.readTime || '3 min read';
+            const readTimeLabel = formatBlogReadTime(blog);
 
             return (
               <article

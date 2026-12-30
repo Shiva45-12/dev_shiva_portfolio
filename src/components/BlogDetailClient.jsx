@@ -25,6 +25,7 @@ import {
 import { FaWhatsapp, FaFacebookF, FaTwitter, FaLinkedinIn } from 'react-icons/fa';
 import {
   formatBlogDate,
+  formatBlogReadTime,
   getBlogSlug,
   resolveBlogImage,
 } from '../utils/blogUtils';
@@ -255,7 +256,7 @@ export default function BlogDetailClient({
 
             <div className="inline-flex items-center gap-1.5 text-slate-500">
               <Clock aria-hidden="true" className="h-3.5 w-3.5 text-zinc-700" />
-              <span>{blog?.readTime || '3 min read'}</span>
+              <span>{formatBlogReadTime(blog)}</span>
             </div>
 
             <div className="inline-flex items-center gap-1.5 text-slate-500">

@@ -14,7 +14,7 @@ const pageTitle = 'Blogs | Shiva Vishwakarma – Web, MERN Stack & App Developme
 const pageDescription =
   'Read technical guides, development cost breakdowns, Next.js and MERN Stack architecture articles, and software engineering insights by Shiva Vishwakarma.';
 
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const metadata = {
@@ -51,7 +51,7 @@ export const metadata = {
 };
 
 export default async function BlogsPage() {
-  const initialBlogs = await fetchPublishedBlogs(300);
+  const initialBlogs = await fetchPublishedBlogs(0);
 
   const itemListElements = (initialBlogs || []).map((blog, index) => {
     const slug = getBlogSlug(blog);

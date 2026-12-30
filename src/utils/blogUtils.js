@@ -103,13 +103,28 @@ export const extractHeadingsAndInjectIds = (html = '') => {
   return { processedHtml, headings };
 };
 
+export const formatBlogReadTime = (blog) => {
+  const raw = String(blog?.readTime || '').trim();
+  if (raw && !/^auto$/i.test(raw)) {
+    return raw;
+  }
+
+  const text = stripHtmlTags(blog?.content || blog?.excerpt || '');
+  if (!text) return '3 min read';
+  const words = text.split(/\s+/).filter(Boolean).length;
+  const mins = Math.max(1, Math.ceil(words / 200));
+  return `${mins} min read`;
+};
+
 export async function fetchPublishedBlogs(revalidateSeconds = 300) {
   const apiBaseUrl = getApiBaseUrl();
   try {
-    const response = await fetch(`${apiBaseUrl}/blogs`, {
-      next: { revalidate: revalidateSeconds },
-      signal: AbortSignal.timeout(7000),
-    });
+    const fetchOptions =
+      revalidateSeconds === 0
+        ? { cache: 'no-store', signal: AbortSignal.timeout(7000) }
+        : { next: { revalidate: revalidateSeconds }, signal: AbortSignal.timeout(7000) };
+
+    const response = await fetch(`${apiBaseUrl}/blogs`, fetchOptions);
 
     if (!response.ok) {
       console.warn(`[Blog SSR] GET /blogs returned HTTP ${response.status}`);
