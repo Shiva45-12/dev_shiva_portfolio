@@ -81,7 +81,7 @@ export default async function sitemap() {
       if (Array.isArray(result?.data)) {
         projectEntries = result.data
           .filter(isPublishedProject)
-          .filter((project) => project._id || project.id)
+          .filter((project) => project._id || project.id || project.slug || project.title || project.name)
           .map((project) => {
             const lastModified = project.updatedAt ? new Date(project.updatedAt) : null;
             const hasValidDate = lastModified && Number.isFinite(lastModified.getTime());
@@ -89,11 +89,10 @@ export default async function sitemap() {
               latestProjectTimestamp = lastModified.getTime();
             }
 
-            const id = project._id || project.id;
             const imageUrl = toAbsoluteUrl(resolveProjectImage(project));
 
             return {
-              url: `${baseUrl}/projects/${getProjectSlug(project)}/${encodeURIComponent(id)}`,
+              url: `${baseUrl}/projects/${encodeURIComponent(getProjectSlug(project))}`,
               changeFrequency: 'monthly',
               priority: 0.7,
               ...(hasValidDate ? { lastModified } : {}),

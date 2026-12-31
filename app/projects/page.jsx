@@ -54,15 +54,14 @@ export default async function ProjectsPage() {
   const initialProjects = fetchedProjects?.filter(isPublishedProject);
 
   const itemListElements = (initialProjects || [])
-    .filter((p) => p._id || p.id)
+    .filter((p) => p._id || p.id || p.slug || p.title || p.name)
     .map((project, index) => {
-      const id = project._id || project.id;
       const slug = getProjectSlug(project);
       return {
         '@type': 'ListItem',
         position: index + 1,
         name: project.title || project.name || 'Portfolio project',
-        url: `${siteUrl}/projects/${slug}/${encodeURIComponent(id)}`,
+        url: `${siteUrl}/projects/${encodeURIComponent(slug)}`,
       };
     });
 

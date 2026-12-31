@@ -12,6 +12,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
+import { SiGithub } from 'react-icons/si';
 import { getProjectSlug, isPublishedProject, resolveProjectImage } from '../utils/projectSeo';
 
 export default function ProjectsArchive({ initialProjects }) {
@@ -230,10 +231,11 @@ export default function ProjectsArchive({ initialProjects }) {
               .map((technology) => String(technology).trim())
               .filter(Boolean);
             const projectLink = project.liveUrl || project.url || project.link || '';
+            const githubUrl = String(project.githubUrl || '').trim();
             const imageSrc = resolveProjectImage(project);
             const projectId = project._id || project.id;
             const projectSlug = getProjectSlug(project);
-            const detailHref = `/projects/${projectSlug}/${encodeURIComponent(projectId)}`;
+            const detailHref = `/projects/${encodeURIComponent(projectSlug)}`;
             const projectDescription =
               typeof project.description === 'string' && project.description.trim()
                 ? project.description.trim()
@@ -315,25 +317,41 @@ export default function ProjectsArchive({ initialProjects }) {
                       </div>
                     )}
 
-                    <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4 sm:mt-5">
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 sm:mt-5">
                       <span className="inline-flex items-center gap-1.5 text-sm font-bold text-zinc-800 group-hover:text-black">
-                        <span>Case study</span>
+                        <span>View Details</span>
                         <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                       </span>
 
-                      {projectLink && (
-                        <a
-                          href={projectLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={`Visit ${projectTitle} live website`}
-                          className="relative z-10 inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
-                        >
-                          <span>
-                            {projectLink.includes('play.google.com') ? 'Play Store' : 'Live site'}
-                          </span>
-                          <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
-                        </a>
+                      {(githubUrl || projectLink) && (
+                        <div className="relative z-10 flex items-center gap-3">
+                          {githubUrl && (
+                            <a
+                              href={githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`View ${projectTitle} source code on GitHub`}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                            >
+                              <SiGithub aria-hidden="true" className="h-3.5 w-3.5" />
+                              <span>GitHub</span>
+                            </a>
+                          )}
+                          {projectLink && (
+                            <a
+                              href={projectLink}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Visit ${projectTitle} ${projectLink.includes('play.google.com') ? 'Play Store page' : 'live demo'}`}
+                              className="inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                            >
+                              <span>
+                                {projectLink.includes('play.google.com') ? 'Play Store' : 'Live Demo'}
+                              </span>
+                              <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                        </div>
                       )}
                     </div>
                   </div>

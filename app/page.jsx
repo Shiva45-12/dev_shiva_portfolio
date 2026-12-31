@@ -35,6 +35,7 @@ const pickProjectFields = (project) => ({
   liveUrl: project.liveUrl,
   url: project.url,
   link: project.link,
+  githubUrl: project.githubUrl,
   cloudinaryImage: project.cloudinaryImage,
   localImage: project.localImage,
   image: project.image,
