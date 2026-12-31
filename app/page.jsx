@@ -11,7 +11,7 @@ import Footer from '../src/components/Footer';
 import { isPublishedProject } from '../src/utils/projectSeo';
 import { fetchInitialList } from '../src/utils/portfolioApi';
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 const pickSkillFields = (skill) => ({
   _id: skill._id || skill.id,

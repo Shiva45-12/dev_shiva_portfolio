@@ -13,7 +13,7 @@ const pageTitle = 'Projects | Shiva Vishwakarma – Web & Mobile Apps';
 const pageDescription =
   'Explore live e-commerce websites, ERP and CRM software, admin dashboards, REST API platforms, and Flutter mobile applications built by Shiva Vishwakarma in Lucknow.';
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const metadata = {

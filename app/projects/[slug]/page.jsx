@@ -32,12 +32,12 @@ const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/ap
   ''
 );
 
-export const revalidate = 300;
+export const revalidate = 60;
 
 const getPublishedProjectsList = cache(async () => {
   try {
     const response = await fetch(`${apiBaseUrl}/projects`, {
-      next: { revalidate: 300 },
+      next: { revalidate: 60 },
       signal: AbortSignal.timeout(10000),
     });
 
@@ -57,7 +57,7 @@ const getProjectBySlug = cache(async (slugParam) => {
 
   try {
     const response = await fetch(`${apiBaseUrl}/projects/public/${encodeURIComponent(decodedSlug)}`, {
-      next: { revalidate: 300 },
+      next: { revalidate: 60 },
       signal: AbortSignal.timeout(8000),
     });
 
@@ -92,6 +92,17 @@ const toAbsoluteUrl = (pathOrUrl) => {
   if (!pathOrUrl) return `${siteUrl}/og-image.png`;
   return /^https?:\/\//i.test(pathOrUrl) ? pathOrUrl : new URL(pathOrUrl, siteUrl).toString();
 };
+
+const splitParagraphs = (text) =>
+  String(text || '')
+    .split(/\r?\n\s*\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+const cleanFeatureList = (rawFeatures) =>
+  (Array.isArray(rawFeatures) ? rawFeatures : [])
+    .map((f) => String(f).replace(/^[-•*]\s*/, '').trim())
+    .filter((f) => f && f.toLowerCase() !== 'key features');
 
 // eslint-disable-next-line react-refresh/only-export-components
 export async function generateMetadata({ params }) {
@@ -163,9 +174,7 @@ export default async function ProjectSlugPage({ params }) {
   const solutionText = String(project.solution || '').trim();
   const roleText = String(project.role || '').trim();
   const challengesText = String(project.challenges || '').trim();
-  const features = Array.isArray(project.features)
-    ? project.features.map((f) => String(f).trim()).filter(Boolean)
-    : [];
+  const features = cleanFeatureList(project.features);
   const galleryImages = Array.isArray(project.galleryImages)
     ? project.galleryImages.map((img) => String(img).trim()).filter(Boolean)
     : [];
@@ -302,7 +311,7 @@ export default async function ProjectSlugPage({ params }) {
             </h1>
 
             {description && (
-              <p className="mt-4 text-base leading-relaxed text-zinc-600 sm:text-lg">
+              <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-zinc-600 sm:text-lg">
                 {description}
               </p>
             )}
@@ -382,8 +391,10 @@ export default async function ProjectSlugPage({ params }) {
                   </h2>
                 </div>
                 <div className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-700 sm:text-[15.5px] sm:leading-7">
-                  {overviewText.split(/\r?\n\s*\r?\n/).map((para, idx) => (
-                    <p key={idx}>{para.trim()}</p>
+                  {splitParagraphs(overviewText).map((para, idx) => (
+                    <p key={idx} className="whitespace-pre-line">
+                      {para}
+                    </p>
                   ))}
                 </div>
               </section>
@@ -412,7 +423,13 @@ export default async function ProjectSlugPage({ params }) {
                         <h3 className="text-xs font-extrabold uppercase tracking-wider text-zinc-800">
                           Problem
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-zinc-700">{problemText}</p>
+                        <div className="mt-2 space-y-2.5 text-sm leading-relaxed text-zinc-700">
+                          {splitParagraphs(problemText).map((para, idx) => (
+                            <p key={idx} className="whitespace-pre-line">
+                              {para}
+                            </p>
+                          ))}
+                        </div>
                       </div>
                     )}
                     {solutionText && (
@@ -420,7 +437,13 @@ export default async function ProjectSlugPage({ params }) {
                         <h3 className="text-xs font-extrabold uppercase tracking-wider text-zinc-800">
                           Solution Implemented
                         </h3>
-                        <p className="mt-2 text-sm leading-relaxed text-zinc-700">{solutionText}</p>
+                        <div className="mt-2 space-y-2.5 text-sm leading-relaxed text-zinc-700">
+                          {splitParagraphs(solutionText).map((para, idx) => (
+                            <p key={idx} className="whitespace-pre-line">
+                              {para}
+                            </p>
+                          ))}
+                        </div>
                       </div>
                     )}
                   </div>
@@ -473,9 +496,13 @@ export default async function ProjectSlugPage({ params }) {
                       My Role &amp; Contribution
                     </h2>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-zinc-700 sm:text-[15.5px] sm:leading-7">
-                    {roleText}
-                  </p>
+                  <div className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-700 sm:text-[15.5px] sm:leading-7">
+                    {splitParagraphs(roleText).map((para, idx) => (
+                      <p key={idx} className="whitespace-pre-line">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
                 </section>
               )}
 
@@ -493,9 +520,13 @@ export default async function ProjectSlugPage({ params }) {
                       Development Challenges &amp; Solutions
                     </h2>
                   </div>
-                  <p className="mt-4 text-sm leading-relaxed text-zinc-700 sm:text-[15.5px] sm:leading-7">
-                    {challengesText}
-                  </p>
+                  <div className="mt-4 space-y-3 text-sm leading-relaxed text-zinc-700 sm:text-[15.5px] sm:leading-7">
+                    {splitParagraphs(challengesText).map((para, idx) => (
+                      <p key={idx} className="whitespace-pre-line">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
                 </section>
               )}
 

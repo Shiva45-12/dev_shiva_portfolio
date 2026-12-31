@@ -6,7 +6,7 @@ const apiBaseUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/ap
  * Fetch an initial collection from the portfolio backend API with ISR caching
  * and a safe fallback to client-side loading when unavailable.
  */
-export async function fetchInitialList(endpoint, revalidateSeconds = 300) {
+export async function fetchInitialList(endpoint, revalidateSeconds = 60) {
   try {
     const response = await fetch(`${apiBaseUrl}/${endpoint}`, {
       next: { revalidate: revalidateSeconds },
