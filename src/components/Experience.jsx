@@ -409,11 +409,13 @@ export default function Experience() {
                   key={stat.label}
                   className="flex flex-col items-center justify-center px-4 py-5 text-center sm:py-6"
                 >
-                  <Icon aria-hidden="true" className="mb-1.5 h-5 w-5 text-zinc-800" />
-                  <dd className="text-base font-extrabold tracking-tight text-black sm:text-lg">
-                    {stat.value}
+                  <dt className="order-2 mt-0.5 text-xs font-medium text-slate-600">
+                    {stat.label}
+                  </dt>
+                  <dd className="order-1 flex flex-col items-center text-base font-extrabold tracking-tight text-black sm:text-lg">
+                    <Icon aria-hidden="true" className="mb-1.5 h-5 w-5 text-zinc-800" />
+                    <span>{stat.value}</span>
                   </dd>
-                  <dt className="mt-0.5 text-xs font-medium text-slate-500">{stat.label}</dt>
                 </div>
               );
             })}

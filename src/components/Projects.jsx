@@ -5,7 +5,11 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, FolderKanban } from 'lucide-react';
 import Reveal from './Reveal';
-import { getProjectSlug, isPublishedProject } from '../utils/projectSeo';
+import {
+  getProjectSlug,
+  isPublishedProject,
+  resolveProjectImage,
+} from '../utils/projectSeo';
 
 export default function Projects({ initialProjects }) {
   const hasInitialProjects = Array.isArray(initialProjects);
@@ -48,41 +52,6 @@ export default function Projects({ initialProjects }) {
 
     fetchProjects();
   }, [hasInitialProjects]);
-
-  // Helper to resolve image URL cleanly
-  const resolveProjectImage = (proj) => {
-    // 1. Cloudinary Image URL
-    if (proj.cloudinaryImage && (proj.cloudinaryImage.startsWith('http://') || proj.cloudinaryImage.startsWith('https://'))) {
-      return proj.cloudinaryImage;
-    }
-
-    // 2. Direct Web URL (http/https) in image or localImage
-    const raw = proj.image?.src || proj.image || proj.localImage || '';
-    if (typeof raw === 'string' && (raw.startsWith('http://') || raw.startsWith('https://'))) {
-      return raw;
-    }
-
-    const backendBase = process.env.NEXT_PUBLIC_API_URL?.replace('/api', '') || 'http://localhost:5001';
-
-    // 3. Local backend upload path (/uploads/...)
-    const localImg = proj.localImage || (typeof raw === 'string' && raw.startsWith('/uploads') ? raw : '');
-    if (localImg && localImg.startsWith('/uploads')) {
-      return `${backendBase}${localImg}`;
-    }
-
-    // 4. Relative paths (/projects/..., /assets/...)
-    if (typeof raw === 'string' && raw.length > 0) {
-      if (raw.startsWith('/projects/')) {
-        return raw;
-      }
-      if (raw.startsWith('/assets/')) {
-        return raw;
-      }
-      return `/assets/${raw.replace(/^\//, '')}`;
-    }
-
-    return '/hero-light-bg.jpg';
-  };
 
   return (
     <section
@@ -198,12 +167,8 @@ export default function Projects({ initialProjects }) {
                           delay={Math.min(index * 45, 315)}
                           className="h-full"
                         >
-                          <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-slate-300 hover:shadow-[0_18px_42px_rgba(15,23,42,0.13)]">
-                            <a
-                              href={detailHref}
-                              aria-label={`Read about ${projectTitle}`}
-                              className="relative block aspect-[2/1] w-full overflow-hidden bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-zinc-900"
-                            >
+                          <article className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-slate-300 hover:shadow-[0_18px_42px_rgba(15,23,42,0.13)]">
+                            <div className="relative block aspect-[2/1] w-full overflow-hidden bg-slate-100">
                               <img
                                 src={imageSrc}
                                 alt={project.imageAlt || `${projectTitle} project preview`}
@@ -236,13 +201,16 @@ export default function Projects({ initialProjects }) {
                               >
                                 <ArrowUpRight className="h-5 w-5" />
                               </span>
-                            </a>
+                            </div>
 
                             <div className="flex flex-1 flex-col p-5 sm:p-6">
                               <h3 className="text-lg font-bold leading-snug tracking-tight text-zinc-900 transition-colors group-hover:text-black sm:text-xl">
-                                <a href={detailHref} className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900">
+                                <Link
+                                  href={detailHref}
+                                  className="after:absolute after:inset-0 after:z-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                                >
                                   {projectTitle}
-                                </a>
+                                </Link>
                               </h3>
 
                               {projectDescription && (
@@ -259,7 +227,7 @@ export default function Projects({ initialProjects }) {
                                   {technologyLabels.map((technology, technologyIndex) => (
                                     <span
                                       key={`${technology}-${technologyIndex}`}
-                                      className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold leading-tight text-slate-600 sm:text-xs"
+                                      className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold leading-tight text-slate-700 sm:text-xs"
                                     >
                                       {technology}
                                     </span>
@@ -268,22 +236,19 @@ export default function Projects({ initialProjects }) {
                               )}
 
                               <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4 sm:mt-5">
-                                <a
-                                  href={detailHref}
-                                  className="inline-flex items-center gap-1.5 text-sm font-bold text-zinc-800 hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
-                                >
-                                  Project details
-                                  <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                                </a>
+                                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-zinc-800 transition-colors group-hover:text-black">
+                                  <span>Case study</span>
+                                  <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                                </span>
                                 {projectLink && (
                                   <a
                                     href={projectLink}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={`Visit ${projectTitle} live website`}
-                                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                                    className="relative z-10 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
                                   >
-                                    Live site
+                                    <span>{projectLink.includes('play.google.com') ? 'Play Store' : 'Live site'}</span>
                                     <ArrowUpRight aria-hidden="true" className="h-3.5 w-3.5" />
                                   </a>
                                 )}

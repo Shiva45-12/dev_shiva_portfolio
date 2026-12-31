@@ -1,7 +1,7 @@
 'use client';
 /* global process */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import { Star, Quote, MapPin, Sparkles } from 'lucide-react';
 
 const AVATAR_COLORS = [
@@ -17,10 +17,17 @@ const AVATAR_COLORS = [
   'bg-sky-600 text-white',
 ];
 
+const emptySubscribe = () => () => {};
+
 export default function Testimonials({ initialTestimonials }) {
   const hasInitialTestimonials = Array.isArray(initialTestimonials);
   const [testimonialsList, setTestimonialsList] = useState(initialTestimonials || []);
   const [isLoading, setIsLoading] = useState(!hasInitialTestimonials);
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   // Fetch live testimonials dynamically from backend API
   useEffect(() => {
@@ -141,7 +148,7 @@ export default function Testimonials({ initialTestimonials }) {
                 {avatarUrl && (
                   <img
                     src={avatarUrl}
-                    alt=""
+                    alt={displayName}
                     loading="lazy"
                     decoding="async"
                     width="44"
@@ -263,7 +270,9 @@ export default function Testimonials({ initialTestimonials }) {
 
             <div className="overflow-hidden py-3">
               <div
-                className="testimonials-marquee-track"
+                className={
+                  isMounted ? 'testimonials-marquee-track' : 'flex w-max items-stretch'
+                }
                 style={{ '--marquee-duration': `${marqueeDurationSeconds}s` }}
               >
                 {/* Half 1: Primary accessible track (+ visual padding if < 4 items) */}
@@ -276,7 +285,7 @@ export default function Testimonials({ initialTestimonials }) {
                       renderTestimonialCard(item, index, 'primary')
                     )}
                   </ul>
-                  {baseRepeatCount > 1 && (
+                  {isMounted && baseRepeatCount > 1 && (
                     <ul
                       aria-hidden="true"
                       className="flex shrink-0 items-stretch gap-5 pr-5 sm:gap-6 sm:pr-6"
@@ -290,15 +299,17 @@ export default function Testimonials({ initialTestimonials }) {
                   )}
                 </div>
 
-                {/* Half 2: Seamless duplicate track for continuous loop */}
-                <ul
-                  aria-hidden="true"
-                  className="flex shrink-0 items-stretch gap-5 pr-5 sm:gap-6 sm:pr-6"
-                >
-                  {halfTrackItems.map((item, index) =>
-                    renderTestimonialCard(item, index, 'clone')
-                  )}
-                </ul>
+                {/* Half 2: Client-only seamless duplicate track for continuous loop (prevents SSR HTML duplication) */}
+                {isMounted && (
+                  <ul
+                    aria-hidden="true"
+                    className="flex shrink-0 items-stretch gap-5 pr-5 sm:gap-6 sm:pr-6"
+                  >
+                    {halfTrackItems.map((item, index) =>
+                      renderTestimonialCard(item, index, 'clone')
+                    )}
+                  </ul>
+                )}
               </div>
             </div>
           </div>

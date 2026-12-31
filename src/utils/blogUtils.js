@@ -18,13 +18,23 @@ export const getBlogSlug = (blog) => blog?.slug || slugifyBlog(blog?.title || 'b
 export const isPublishedBlog = (blog) =>
   String(blog?.status || 'Published').toLowerCase() !== 'draft';
 
+export const optimizeCloudinaryBlogUrl = (url, width = 1000) => {
+  if (typeof url !== 'string' || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
+    return url;
+  }
+  if (/\/image\/upload\/[^/]*(f_auto|q_auto)/.test(url)) {
+    return url;
+  }
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width}/`);
+};
+
 export const resolveBlogImage = (blog) => {
   const apiOrigin = getApiBaseUrl().replace(/\/api$/, '');
   const raw =
     blog?.coverImage || blog?.cloudinaryImage || blog?.localImage || blog?.image || '';
 
   if (!raw || typeof raw !== 'string') return '/og-image.png';
-  if (/^https?:\/\//i.test(raw) || raw.startsWith('data:')) return raw;
+  if (/^https?:\/\//i.test(raw) || raw.startsWith('data:')) return optimizeCloudinaryBlogUrl(raw);
   if (raw.startsWith('/uploads/')) return `${apiOrigin}${raw}`;
   if (raw.startsWith('uploads/')) return `${apiOrigin}/${raw}`;
   if (raw.startsWith('/')) return raw;

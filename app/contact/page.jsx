@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Send } from 'lucide-react';
 import Navbar from '../../src/components/Navbar';
@@ -8,7 +7,7 @@ import heroLightBg from '../../src/assets/hero-light-bg.jpg';
 
 const siteUrl = 'https://www.shivavishwakarma.tech';
 const pageUrl = `${siteUrl}/contact`;
-const pageTitle = 'Contact Shiva Vishwakarma | Hire MERN Stack & Software Developer in Lucknow';
+const pageTitle = 'Contact Shiva Vishwakarma | Software Developer';
 const pageDescription =
   'Contact Shiva Vishwakarma, Software Developer and MERN Stack Specialist in Lucknow, India, for full-time developer roles, custom web applications, e-commerce websites, ERP/CRM dashboards, and REST APIs.';
 
@@ -97,16 +96,14 @@ export default function ContactPage() {
           aria-labelledby="contact-page-heading"
           className="relative overflow-hidden bg-[#f6f7fa] pt-24 pb-20 sm:pt-28 sm:pb-24"
         >
-          {/* Ambient Light Backdrop */}
-          <div className="pointer-events-none absolute inset-0 select-none overflow-hidden">
-            <Image
-              src={heroLightBg}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              quality={75}
-              className="object-cover object-center opacity-80"
+          {/* Ambient Light Backdrop via CSS background to avoid decorative empty-alt img */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+          >
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-80"
+              style={{ backgroundImage: `url(${heroLightBg.src})` }}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/30 to-[#f8f9fb]" />
           </div>

@@ -1,33 +1,26 @@
 'use client';
-/* global process */
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Download, Menu, X, Home, ArrowUpRight, Send } from 'lucide-react';
+import { DEFAULT_CV_URL, getActiveCvUrl } from '../utils/cvClient';
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [cvDownloadUrl, setCvDownloadUrl] = useState('/Shiva_Vishwakarma_Resume.pdf');
+  const [cvDownloadUrl, setCvDownloadUrl] = useState(DEFAULT_CV_URL);
 
   useEffect(() => {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
-    fetch(`${API_URL}/cv`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (d?.success && d.data) {
-          if (d.data.cloudinaryUrl) {
-            setCvDownloadUrl(d.data.cloudinaryUrl);
-          } else if (d.data.fileUrl) {
-            const base = API_URL.replace('/api', '');
-            setCvDownloadUrl(`${base}${d.data.fileUrl}`);
-          }
-        }
-      })
-      .catch(() => {});
+    let active = true;
+    getActiveCvUrl().then((url) => {
+      if (active && url) setCvDownloadUrl(url);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const navLinks = [
@@ -145,9 +138,11 @@ export default function Navbar() {
 
             {/* Mobile Hamburger Toggle Button */}
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
               className="p-1.5 sm:p-2 rounded-full bg-white shadow-[0_2px_10px_rgba(0,0,0,0.08)] border border-slate-200 text-zinc-800 hover:text-black hover:bg-zinc-50 transition-colors lg:hidden cursor-pointer"
               aria-label="Toggle Navigation Menu"
+              aria-expanded={isOpen}
             >
               {isOpen ? <X className="w-4 h-4 text-black" /> : <Menu className="w-4 h-4 text-zinc-800" />}
             </button>

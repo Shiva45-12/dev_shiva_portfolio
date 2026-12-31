@@ -9,7 +9,7 @@ import { getProjectSlug, isPublishedProject } from '../../src/utils/projectSeo';
 
 const siteUrl = 'https://www.shivavishwakarma.tech';
 const pageUrl = `${siteUrl}/projects`;
-const pageTitle = 'Projects | Shiva Vishwakarma – MERN Stack, Next.js & Flutter Portfolio';
+const pageTitle = 'Projects | Shiva Vishwakarma – Web & Mobile Apps';
 const pageDescription =
   'Explore live e-commerce websites, ERP and CRM software, admin dashboards, REST API platforms, and Flutter mobile applications built by Shiva Vishwakarma in Lucknow.';
 

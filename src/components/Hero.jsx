@@ -1,30 +1,23 @@
 'use client';
-/* global process */
 
 import React from 'react';
 import Image from 'next/image';
 import { ArrowRight, Download } from 'lucide-react';
 import shivaImg from '../assets/shiva.png';
 import heroLightBg from '../assets/hero-light-bg.jpg';
+import { DEFAULT_CV_URL, getActiveCvUrl } from '../utils/cvClient';
 
 export default function Hero() {
-  const [cvDownloadUrl, setCvDownloadUrl] = React.useState('/Shiva_Vishwakarma_Resume.pdf');
+  const [cvDownloadUrl, setCvDownloadUrl] = React.useState(DEFAULT_CV_URL);
 
   React.useEffect(() => {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api';
-    fetch(`${API_URL}/cv`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (d?.success && d.data) {
-          if (d.data.cloudinaryUrl) {
-            setCvDownloadUrl(d.data.cloudinaryUrl);
-          } else if (d.data.fileUrl) {
-            const base = API_URL.replace('/api', '');
-            setCvDownloadUrl(`${base}${d.data.fileUrl}`);
-          }
-        }
-      })
-      .catch(() => {});
+    let active = true;
+    getActiveCvUrl().then((url) => {
+      if (active && url) setCvDownloadUrl(url);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const socials = [
@@ -83,16 +76,14 @@ export default function Hero() {
       {/* ============================================================== */}
       {/* 3D MINIMALIST LIGHT CLAYMORPHIC BACKGROUND ENVIRONMENT */}
       {/* ============================================================== */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
-        {/* Photorealistic 3D Claymorphic Fluid Wave Backdrop */}
-        <Image
-          src={heroLightBg}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          quality={80}
-          className="object-cover object-center opacity-90 transition-opacity duration-300"
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
+      >
+        {/* Photorealistic 3D Claymorphic Fluid Wave Backdrop (CSS background avoids decorative empty-alt img & competing LCP preload) */}
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-90"
+          style={{ backgroundImage: `url(${heroLightBg.src})` }}
         />
 
         {/* Soft Ambient Claymorphic Shapes & Highlights */}
@@ -153,7 +144,7 @@ export default function Hero() {
 
             {/* Short Bio */}
             <p className="text-xs sm:text-sm lg:text-[14px] xl:text-[15px] text-zinc-600 font-normal leading-relaxed max-w-lg lg:max-w-xl">
-              Full Stack JavaScript Developer in Lucknow, India, building custom web applications, e-commerce websites, ERP/CRM dashboards, and REST APIs with React.js, Next.js, Node.js, Express.js, MongoDB, NestJS, and Flutter.
+              Software &amp; MERN Stack Developer in Lucknow, India, building custom web applications, e-commerce websites, ERP/CRM dashboards, and REST APIs with React.js, Next.js, Node.js, Express.js, MongoDB, NestJS, and Flutter for companies and freelance clients.
             </p>
 
             {/* Dual Action Buttons */}

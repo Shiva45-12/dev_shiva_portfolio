@@ -31,7 +31,7 @@ export const revalidate = 300;
 
 const siteUrl = 'https://www.shivavishwakarma.tech';
 const pageUrl = `${siteUrl}/about`;
-const pageTitle = 'About Shiva Vishwakarma | Software & MERN Stack Developer in Lucknow';
+const pageTitle = 'About Shiva Vishwakarma | Software Developer';
 const pageDescription =
   'Meet Shiva Vishwakarma, a Software Developer and MERN Stack Specialist in Lucknow, India, with 1.5+ years experience at DigiCoder Technology Pvt. Ltd. building React, Next.js, Node.js, MongoDB, and Flutter apps.';
 
@@ -182,16 +182,14 @@ export default async function AboutPage() {
           aria-labelledby="about-hero-heading"
           className="relative overflow-hidden bg-[#f6f7fa] pt-24 pb-16 sm:pt-28 sm:pb-24"
         >
-          {/* Ambient Claymorphic Backdrop */}
-          <div className="pointer-events-none absolute inset-0 select-none overflow-hidden">
-            <Image
-              src={heroLightBg}
-              alt=""
-              fill
-              priority
-              sizes="100vw"
-              quality={75}
-              className="object-cover object-center opacity-80"
+          {/* Ambient Claymorphic Backdrop via CSS background */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 select-none overflow-hidden"
+          >
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-80"
+              style={{ backgroundImage: `url(${heroLightBg.src})` }}
             />
             <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/30 to-[#f8f9fb]" />
             <div className="absolute -top-24 -left-24 h-96 w-96 rounded-full bg-white/80 blur-[90px]" />
@@ -347,11 +345,13 @@ export default async function AboutPage() {
                       key={stat.label}
                       className="flex flex-col items-center justify-center px-4 py-5 text-center sm:py-6"
                     >
-                      <Icon aria-hidden="true" className="mb-2 h-5 w-5 text-zinc-900" />
-                      <dd className="text-lg font-black tracking-tight text-black sm:text-xl">
-                        {stat.value}
+                      <dt className="order-2 mt-0.5 text-xs font-medium text-slate-600">
+                        {stat.label}
+                      </dt>
+                      <dd className="order-1 flex flex-col items-center text-lg font-black tracking-tight text-black sm:text-xl">
+                        <Icon aria-hidden="true" className="mb-2 h-5 w-5 text-zinc-900" />
+                        <span>{stat.value}</span>
                       </dd>
-                      <dt className="mt-0.5 text-xs font-medium text-slate-500">{stat.label}</dt>
                     </div>
                   );
                 })}

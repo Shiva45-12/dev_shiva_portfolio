@@ -107,7 +107,7 @@ export default function BlogsList({ initialBlogs }) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search articles, guides..."
               aria-label="Search blog articles"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pr-4 pl-10 text-sm text-zinc-900 placeholder:text-slate-400 focus:border-zinc-900 focus:bg-white focus:outline-none transition-colors"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/70 py-2 pr-4 pl-10 text-sm text-zinc-900 placeholder:text-slate-500 focus:border-zinc-900 focus:bg-white focus:outline-none transition-colors"
             />
           </div>
         </div>

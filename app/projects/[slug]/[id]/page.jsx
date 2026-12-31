@@ -261,6 +261,12 @@ export default async function ProjectDetailPage({ params }) {
           >
             Back to all projects
           </a>
+          <a
+            href="/contact"
+            className="rounded-full border border-slate-300 px-5 py-3 text-sm font-bold text-zinc-800 transition-colors hover:border-zinc-900 hover:text-black"
+          >
+            Discuss a similar project
+          </a>
         </nav>
       </article>
 

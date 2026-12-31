@@ -111,7 +111,7 @@ export default function Contact() {
                       <Mail className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 text-left">
-                      <p className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold">Email</p>
+                      <p className="text-[11px] uppercase tracking-wider text-zinc-600 font-bold">Email</p>
                       <p className="text-xs sm:text-sm font-bold text-zinc-900 group-hover:text-black truncate">
                         sv575014@gmail.com
                       </p>
@@ -127,7 +127,7 @@ export default function Contact() {
                       <Phone className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 text-left">
-                      <p className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold">Call / WhatsApp</p>
+                      <p className="text-[11px] uppercase tracking-wider text-zinc-600 font-bold">Call / WhatsApp</p>
                       <p className="text-xs sm:text-sm font-bold text-zinc-900 group-hover:text-black truncate">
                         +91 81125 80707
                       </p>
@@ -140,7 +140,7 @@ export default function Contact() {
                       <MapPin className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 text-left">
-                      <p className="text-[11px] uppercase tracking-wider text-zinc-400 font-bold">Location</p>
+                      <p className="text-[11px] uppercase tracking-wider text-zinc-600 font-bold">Location</p>
                       <p className="text-xs sm:text-sm font-bold text-zinc-900 truncate">
                         Lucknow, Uttar Pradesh, India
                       </p>
@@ -199,7 +199,7 @@ export default function Contact() {
                         placeholder="e.g. Rahul Sharma"
                         required
                         disabled={isSubmitting}
-                        className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white px-4 py-3 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black/20 transition-all shadow-2xs disabled:opacity-60"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white px-4 py-3 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:border-black focus:ring-1 focus:ring-black/20 transition-all shadow-2xs disabled:opacity-60"
                       />
                     </div>
 
@@ -216,7 +216,7 @@ export default function Contact() {
                         placeholder="e.g. rahul@example.com"
                         required
                         disabled={isSubmitting}
-                        className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white px-4 py-3 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black/20 transition-all shadow-2xs disabled:opacity-60"
+                        className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white px-4 py-3 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:border-black focus:ring-1 focus:ring-black/20 transition-all shadow-2xs disabled:opacity-60"
                       />
                     </div>
                   </div>
@@ -235,7 +235,7 @@ export default function Contact() {
                       rows={4}
                       required
                       disabled={isSubmitting}
-                      className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white px-4 py-3 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-black focus:ring-1 focus:ring-black/20 transition-all shadow-2xs resize-none disabled:opacity-60"
+                      className="w-full rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white focus:bg-white px-4 py-3 text-xs sm:text-sm text-zinc-900 placeholder:text-zinc-500 focus:outline-none focus:border-black focus:ring-1 focus:ring-black/20 transition-all shadow-2xs resize-none disabled:opacity-60"
                     ></textarea>
                   </div>
 

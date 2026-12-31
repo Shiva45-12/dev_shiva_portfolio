@@ -128,7 +128,7 @@ export default function ProjectsArchive({ initialProjects }) {
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search React, Next.js, ERP, Flutter..."
               aria-label="Search projects by title, category, or technology"
-              className="w-full rounded-full border border-slate-200 bg-slate-50/80 py-2.5 pl-10 pr-9 text-xs font-medium text-zinc-900 placeholder:text-slate-400 focus:border-black focus:bg-white focus:outline-none sm:text-sm"
+              className="w-full rounded-full border border-slate-200 bg-slate-50/80 py-2.5 pl-10 pr-9 text-xs font-medium text-zinc-900 placeholder:text-slate-500 focus:border-black focus:bg-white focus:outline-none sm:text-sm"
             />
             {searchQuery && (
               <button
@@ -243,12 +243,8 @@ export default function ProjectsArchive({ initialProjects }) {
 
             return (
               <li key={projectId || `${projectTitle}-${index}`} className="min-w-0">
-                <article className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-slate-300 hover:shadow-[0_18px_42px_rgba(15,23,42,0.12)]">
-                  <Link
-                    href={detailHref}
-                    aria-label={`Read details about ${projectTitle}`}
-                    className="relative block aspect-[2/1] w-full overflow-hidden bg-slate-100"
-                  >
+                <article className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-slate-300 hover:shadow-[0_18px_42px_rgba(15,23,42,0.12)]">
+                  <div className="relative block aspect-[2/1] w-full overflow-hidden bg-slate-100">
                     <img
                       src={imageSrc}
                       alt={project.imageAlt || `${projectTitle} project preview`}
@@ -285,11 +281,14 @@ export default function ProjectsArchive({ initialProjects }) {
                     >
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
-                  </Link>
+                  </div>
 
                   <div className="flex flex-1 flex-col p-5 sm:p-6">
                     <h2 className="text-lg font-bold leading-snug tracking-tight text-zinc-900 transition-colors group-hover:text-black sm:text-xl">
-                      <Link href={detailHref} className="hover:underline">
+                      <Link
+                        href={detailHref}
+                        className="after:absolute after:inset-0 after:z-0 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
+                      >
                         {projectTitle}
                       </Link>
                     </h2>
@@ -308,7 +307,7 @@ export default function ProjectsArchive({ initialProjects }) {
                         {technologyLabels.map((technology, technologyIndex) => (
                           <span
                             key={`${technology}-${technologyIndex}`}
-                            className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold leading-tight text-slate-600"
+                            className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold leading-tight text-slate-700"
                           >
                             {technology}
                           </span>
@@ -317,13 +316,10 @@ export default function ProjectsArchive({ initialProjects }) {
                     )}
 
                     <div className="mt-auto flex items-center justify-between gap-3 border-t border-slate-100 pt-4 sm:mt-5">
-                      <Link
-                        href={detailHref}
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-zinc-800 hover:text-black"
-                      >
-                        <span>Project details</span>
-                        <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                      </Link>
+                      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-zinc-800 group-hover:text-black">
+                        <span>Case study</span>
+                        <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                      </span>
 
                       {projectLink && (
                         <a
@@ -331,7 +327,7 @@ export default function ProjectsArchive({ initialProjects }) {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Visit ${projectTitle} live website`}
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-zinc-900"
+                          className="relative z-10 inline-flex items-center gap-1 text-xs font-semibold text-slate-600 hover:text-zinc-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-900"
                         >
                           <span>
                             {projectLink.includes('play.google.com') ? 'Play Store' : 'Live site'}

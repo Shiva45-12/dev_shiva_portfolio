@@ -24,9 +24,9 @@ const caveat = Caveat({
 
 const siteUrl = 'https://www.shivavishwakarma.tech';
 const homeUrl = `${siteUrl}/`;
-const siteTitle = 'Shiva Vishwakarma | Software & MERN Stack Developer in Lucknow';
+const siteTitle = 'Shiva Vishwakarma | MERN Stack Developer in Lucknow';
 const siteDescription =
-  'Shiva Vishwakarma is a Software Developer in Lucknow, India, specializing in MERN Stack, React, Next.js, Node.js and building modern web applications.';
+  'Shiva Vishwakarma is a MERN Stack & Full Stack Developer in Lucknow, India. Hire for React.js, Next.js, Node.js, MongoDB, REST APIs, and web development.';
 
 // eslint-disable-next-line react-refresh/only-export-components
 export const metadata = {

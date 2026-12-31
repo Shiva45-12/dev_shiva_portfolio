@@ -1,3 +1,5 @@
+/* global process */
+
 export const slugifyProject = (value) =>
   String(value || '')
     .normalize('NFKD')
@@ -14,16 +16,26 @@ export const getProjectSlug = (project) =>
 export const isPublishedProject = (project) =>
   !project.status || project.status === 'Published';
 
+export const optimizeCloudinaryUrl = (url, width = 800) => {
+  if (typeof url !== 'string' || !url.includes('res.cloudinary.com') || !url.includes('/image/upload/')) {
+    return url;
+  }
+  if (/\/image\/upload\/[^/]*(f_auto|q_auto)/.test(url)) {
+    return url;
+  }
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,w_${width}/`);
+};
+
 export const resolveProjectImage = (project) => {
   const cloudinaryImage = project.cloudinaryImage;
   if (typeof cloudinaryImage === 'string' && /^https?:\/\//i.test(cloudinaryImage)) {
-    return cloudinaryImage;
+    return optimizeCloudinaryUrl(cloudinaryImage);
   }
 
   const image = typeof project.image === 'object' ? project.image?.src : project.image;
   const raw = image || project.localImage || '';
   if (typeof raw === 'string' && /^https?:\/\//i.test(raw)) {
-    return raw;
+    return optimizeCloudinaryUrl(raw);
   }
 
   const backendBase =

@@ -344,7 +344,7 @@ export default function BlogDetailClient({
           {/* Topic Tags */}
           {tags.length > 0 && (
             <div className="mt-8 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-5">
-              <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-400">
+              <span className="mr-1 text-xs font-bold uppercase tracking-wider text-slate-600">
                 Topics:
               </span>
               {tags.map((tag) => (
@@ -517,7 +517,7 @@ export default function BlogDetailClient({
                   value={enquiryName}
                   onChange={(e) => setEnquiryName(e.target.value)}
                   placeholder="Your Name *"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-slate-400 focus:border-zinc-900 focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-slate-500 focus:border-zinc-900 focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
@@ -534,7 +534,7 @@ export default function BlogDetailClient({
                   value={enquiryPhone}
                   onChange={(e) => setEnquiryPhone(e.target.value)}
                   placeholder="10-Digit Mobile *"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-slate-400 focus:border-zinc-900 focus:bg-white focus:outline-none transition-colors"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-slate-500 focus:border-zinc-900 focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 
@@ -548,7 +548,7 @@ export default function BlogDetailClient({
                   value={enquiryMessage}
                   onChange={(e) => setEnquiryMessage(e.target.value)}
                   placeholder="Write your query or message (Optional)..."
-                  className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-slate-400 focus:border-zinc-900 focus:bg-white focus:outline-none transition-colors"
+                  className="w-full resize-none rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-sm text-zinc-900 placeholder:text-slate-500 focus:border-zinc-900 focus:bg-white focus:outline-none transition-colors"
                 />
               </div>
 

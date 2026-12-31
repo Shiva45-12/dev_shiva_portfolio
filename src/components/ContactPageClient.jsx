@@ -1,7 +1,5 @@
 'use client';
 
-/* global process */
-
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import {
@@ -24,6 +22,7 @@ import {
 import { FaGithub, FaInstagram, FaLinkedinIn, FaYoutube } from 'react-icons/fa';
 import { FaXTwitter } from 'react-icons/fa6';
 import shivaImg from '../assets/shiva.png';
+import { DEFAULT_CV_URL, getActiveCvUrl } from '../utils/cvClient';
 
 const QUICK_TOPICS = [
   'Web Development',
@@ -45,26 +44,16 @@ export default function ContactPageClient() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [cvDownloadUrl, setCvDownloadUrl] = useState('/Shiva_Vishwakarma_Resume.pdf');
+  const [cvDownloadUrl, setCvDownloadUrl] = useState(DEFAULT_CV_URL);
 
   useEffect(() => {
-    const apiBase = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api').replace(
-      /\/+$/,
-      ''
-    );
-    fetch(`${apiBase}/cv`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.success && data.data) {
-          if (data.data.cloudinaryUrl) {
-            setCvDownloadUrl(data.data.cloudinaryUrl);
-          } else if (data.data.fileUrl) {
-            const origin = apiBase.replace(/\/api$/, '');
-            setCvDownloadUrl(`${origin}${data.data.fileUrl}`);
-          }
-        }
-      })
-      .catch(() => {});
+    let active = true;
+    getActiveCvUrl().then((url) => {
+      if (active && url) setCvDownloadUrl(url);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleTopicSelect = (topic) => {
@@ -171,7 +160,7 @@ export default function ContactPageClient() {
               <Phone aria-hidden="true" className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
                 Phone
               </p>
               <p className="truncate text-sm font-extrabold text-zinc-900">+91 81125 80707</p>
@@ -188,7 +177,7 @@ export default function ContactPageClient() {
               <Mail aria-hidden="true" className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
                 Email
               </p>
               <p className="truncate text-sm font-extrabold text-zinc-900">sv575014@gmail.com</p>
@@ -202,7 +191,7 @@ export default function ContactPageClient() {
               <MapPin aria-hidden="true" className="h-4 w-4" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-zinc-600">
                 Location
               </p>
               <p className="truncate text-sm font-extrabold text-zinc-900">Lucknow, India</p>
@@ -216,7 +205,7 @@ export default function ContactPageClient() {
               <Share2 aria-hidden="true" className="h-4 w-4" />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-zinc-600">
                 Follow Me
               </p>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -308,7 +297,7 @@ export default function ContactPageClient() {
                   placeholder="Your Name *"
                   required
                   disabled={isSubmitting}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pr-4 pl-10 text-xs font-medium text-zinc-900 placeholder:text-slate-400 focus:border-black focus:bg-white focus:outline-none sm:text-sm disabled:opacity-60"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pr-4 pl-10 text-xs font-medium text-zinc-900 placeholder:text-slate-500 focus:border-black focus:bg-white focus:outline-none sm:text-sm disabled:opacity-60"
                 />
               </div>
 
@@ -329,7 +318,7 @@ export default function ContactPageClient() {
                   placeholder="Your Email *"
                   required
                   disabled={isSubmitting}
-                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pr-4 pl-10 text-xs font-medium text-zinc-900 placeholder:text-slate-400 focus:border-black focus:bg-white focus:outline-none sm:text-sm disabled:opacity-60"
+                  className="w-full rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pr-4 pl-10 text-xs font-medium text-zinc-900 placeholder:text-slate-500 focus:border-black focus:bg-white focus:outline-none sm:text-sm disabled:opacity-60"
                 />
               </div>
             </div>
@@ -379,7 +368,7 @@ export default function ContactPageClient() {
                 rows={4}
                 required
                 disabled={isSubmitting}
-                className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pr-4 pl-10 text-xs font-medium text-zinc-900 placeholder:text-slate-400 focus:border-black focus:bg-white focus:outline-none sm:text-sm disabled:opacity-60"
+                className="w-full resize-none rounded-2xl border border-slate-200 bg-slate-50/70 py-3 pr-4 pl-10 text-xs font-medium text-zinc-900 placeholder:text-slate-500 focus:border-black focus:bg-white focus:outline-none sm:text-sm disabled:opacity-60"
               />
             </div>
 

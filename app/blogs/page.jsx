@@ -10,7 +10,7 @@ import {
 } from '../../src/utils/blogUtils';
 
 const pageUrl = `${SITE_URL}/blogs`;
-const pageTitle = 'Blogs | Shiva Vishwakarma – Web, MERN Stack & App Development Guides';
+const pageTitle = 'Blogs | Shiva Vishwakarma – Tech & Dev Guides';
 const pageDescription =
   'Read technical guides, development cost breakdowns, Next.js and MERN Stack architecture articles, and software engineering insights by Shiva Vishwakarma.';
 

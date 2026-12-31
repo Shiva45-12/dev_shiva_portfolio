@@ -19,6 +19,16 @@ const nextConfig = (phase) => ({
   },
   compress: true,
   poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: [
+      'lucide-react',
+      'react-icons',
+      'react-icons/si',
+      'react-icons/fa',
+      'react-icons/fa6',
+      'react-icons/tb',
+    ],
+  },
   async redirects() {
     return [
       {

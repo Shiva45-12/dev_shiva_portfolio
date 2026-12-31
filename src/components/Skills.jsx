@@ -1,7 +1,7 @@
 'use client';
 /* global process */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useSyncExternalStore } from 'react';
 import {
   SiReact,
   SiNextdotjs,
@@ -58,6 +58,8 @@ import {
 import { TbBrandVscode } from 'react-icons/tb';
 import { Star, Code2 } from 'lucide-react';
 
+const emptySubscribe = () => () => {};
+
 // Dynamic Skills Component with smooth dual-direction infinite marquee
 export default function Skills({ initialSkills }) {
   const hasInitialSkills = Array.isArray(initialSkills);
@@ -65,6 +67,11 @@ export default function Skills({ initialSkills }) {
     (initialSkills || []).filter((s) => s.isActive !== false)
   );
   const [isLoading, setIsLoading] = useState(!hasInitialSkills);
+  const isMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   // Fetch dynamic skills from Backend MongoDB API when not provided via SSR
   useEffect(() => {
@@ -333,7 +340,11 @@ export default function Skills({ initialSkills }) {
     return (
       <div className="overflow-hidden py-1.5">
         <div
-          className={`skills-marquee-track ${directionClass}`}
+          className={
+            isMounted
+              ? `skills-marquee-track ${directionClass}`
+              : 'flex w-max items-center'
+          }
           style={{ '--skills-duration': `${durationSeconds}s` }}
         >
           {/* Half 1: Primary accessible list + seamless padding if needed */}
@@ -344,7 +355,7 @@ export default function Skills({ initialSkills }) {
             >
               {rowSkills.map((skill, idx) => renderSkillTile(skill, idx, `${direction}-p`))}
             </ul>
-            {repeatCount > 1 && (
+            {isMounted && repeatCount > 1 && (
               <ul
                 aria-hidden="true"
                 className="flex shrink-0 items-center gap-3 pr-3 sm:gap-3.5 sm:pr-3.5"
@@ -358,13 +369,15 @@ export default function Skills({ initialSkills }) {
             )}
           </div>
 
-          {/* Half 2: Exact mirror clone for zero-gap infinite loop */}
-          <ul
-            aria-hidden="true"
-            className="flex shrink-0 items-center gap-3 pr-3 sm:gap-3.5 sm:pr-3.5"
-          >
-            {halfTrackItems.map((skill, idx) => renderSkillTile(skill, idx, `${direction}-c`))}
-          </ul>
+          {/* Half 2: Client-only mirror clone for zero-gap infinite loop (eliminates SSR HTML bloat) */}
+          {isMounted && (
+            <ul
+              aria-hidden="true"
+              className="flex shrink-0 items-center gap-3 pr-3 sm:gap-3.5 sm:pr-3.5"
+            >
+              {halfTrackItems.map((skill, idx) => renderSkillTile(skill, idx, `${direction}-c`))}
+            </ul>
+          )}
         </div>
       </div>
     );

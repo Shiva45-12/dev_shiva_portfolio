@@ -128,13 +128,13 @@ export default function About() {
 
             {/* Description Paragraph */}
             <p className="text-xs sm:text-sm lg:text-[14px] text-zinc-600 leading-relaxed font-normal">
-              I am Shiva Vishwakarma, a Full Stack Software Developer in Lucknow working at{' '}
+              I am Shiva Vishwakarma, a Full Stack &amp; MERN Stack Developer in Lucknow, India, working at{' '}
               <a href="#experience" className="font-semibold text-zinc-900 underline decoration-slate-300 underline-offset-4 hover:decoration-black">
                 DigiCoder Technology Pvt. Ltd.
               </a>{' '}
               With 1.5+ years of hands-on experience in React.js, Next.js, Node.js, Express.js, MongoDB, NestJS, and Flutter, I build{' '}
               <a href="#projects" className="font-semibold text-zinc-900 underline decoration-slate-300 underline-offset-4 hover:decoration-black">
-                custom web applications, e-commerce websites, ERP/CRM platforms, and admin dashboards
+                responsive websites, admin dashboards, REST APIs, and custom web applications
               </a>
               .
             </p>
@@ -171,7 +171,7 @@ export default function About() {
                       <Icon className="w-4 h-4 text-zinc-800" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[10px] sm:text-[11px] text-zinc-400 font-bold uppercase tracking-wider leading-none">
+                      <p className="text-[10px] sm:text-[11px] text-zinc-600 font-bold uppercase tracking-wider leading-none">
                         {item.label}
                       </p>
                       {item.isLink ? (

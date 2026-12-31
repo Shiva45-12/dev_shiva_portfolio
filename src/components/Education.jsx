@@ -266,15 +266,13 @@ export default function Education() {
                       key={stat.label}
                       className="flex flex-col items-center justify-center px-2.5 py-3.5 text-center"
                     >
-                      <div className="flex items-center gap-1.5">
-                        <Icon aria-hidden="true" className="h-4 w-4 text-zinc-800" />
-                        <dd className="text-sm font-extrabold tracking-tight text-black sm:text-[15px]">
-                          {stat.value}
-                        </dd>
-                      </div>
-                      <dt className="mt-0.5 text-[11px] font-medium text-slate-500">
+                      <dt className="order-2 mt-0.5 text-[11px] font-medium text-slate-600">
                         {stat.label}
                       </dt>
+                      <dd className="order-1 flex items-center gap-1.5 text-sm font-extrabold tracking-tight text-black sm:text-[15px]">
+                        <Icon aria-hidden="true" className="h-4 w-4 text-zinc-800" />
+                        <span>{stat.value}</span>
+                      </dd>
                     </div>
                   );
                 })}

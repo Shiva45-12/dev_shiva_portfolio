@@ -1,28 +1,20 @@
 'use client';
 
-/* global process */
-
 import { useEffect, useState } from 'react';
 import { Download } from 'lucide-react';
+import { DEFAULT_CV_URL, getActiveCvUrl } from '../utils/cvClient';
 
 export default function DownloadCvButton({ className = '' }) {
-  const [cvDownloadUrl, setCvDownloadUrl] = useState('/Shiva_Vishwakarma_Resume.pdf');
+  const [cvDownloadUrl, setCvDownloadUrl] = useState(DEFAULT_CV_URL);
 
   useEffect(() => {
-    const apiBase = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5001/api').replace(/\/+$/, '');
-    fetch(`${apiBase}/cv`)
-      .then((res) => res.json())
-      .then((data) => {
-        if (data?.success && data.data) {
-          if (data.data.cloudinaryUrl) {
-            setCvDownloadUrl(data.data.cloudinaryUrl);
-          } else if (data.data.fileUrl) {
-            const origin = apiBase.replace(/\/api$/, '');
-            setCvDownloadUrl(`${origin}${data.data.fileUrl}`);
-          }
-        }
-      })
-      .catch(() => {});
+    let active = true;
+    getActiveCvUrl().then((url) => {
+      if (active && url) setCvDownloadUrl(url);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
