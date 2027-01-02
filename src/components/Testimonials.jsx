@@ -6,15 +6,15 @@ import { Star, Quote, MapPin, Sparkles } from 'lucide-react';
 
 const AVATAR_COLORS = [
   'bg-slate-900 text-white',
-  'bg-blue-600 text-white',
-  'bg-indigo-600 text-white',
-  'bg-emerald-600 text-white',
-  'bg-purple-600 text-white',
-  'bg-amber-600 text-white',
-  'bg-rose-600 text-white',
-  'bg-teal-600 text-white',
-  'bg-cyan-700 text-white',
-  'bg-sky-600 text-white',
+  'bg-blue-700 text-white',
+  'bg-indigo-700 text-white',
+  'bg-emerald-800 text-white',
+  'bg-purple-700 text-white',
+  'bg-amber-800 text-white',
+  'bg-rose-700 text-white',
+  'bg-teal-800 text-white',
+  'bg-cyan-800 text-white',
+  'bg-sky-800 text-white',
 ];
 
 const emptySubscribe = () => () => {};
@@ -117,12 +117,12 @@ export default function Testimonials({ initialTestimonials }) {
                     className="h-4 w-4 fill-current"
                   />
                 ))}
-                <span aria-hidden="true" className="ml-1 text-xs font-semibold">
+                <span aria-hidden="true" className="ml-1 text-xs font-semibold text-zinc-800">
                   {ratingDisplay}/5
                 </span>
               </div>
             ) : (
-              <span className="text-xs font-semibold text-slate-500">Client feedback</span>
+              <span className="text-xs font-semibold text-slate-600">Client feedback</span>
             )}
             <span
               aria-hidden="true"
@@ -164,7 +164,7 @@ export default function Testimonials({ initialTestimonials }) {
                   {displayName}
                 </cite>
                 {authorDetails && (
-                  <p className="mt-0.5 truncate text-xs font-medium text-slate-500">
+                  <p className="mt-0.5 truncate text-xs font-medium text-slate-600">
                     {authorDetails}
                   </p>
                 )}
@@ -172,7 +172,7 @@ export default function Testimonials({ initialTestimonials }) {
             </div>
 
             {item.location && (
-              <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-500 sm:inline-flex">
+              <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600 sm:inline-flex">
                 <MapPin aria-hidden="true" className="h-3 w-3" />
                 <span className="max-w-24 truncate">{item.location.split(',')[0]}</span>
               </span>

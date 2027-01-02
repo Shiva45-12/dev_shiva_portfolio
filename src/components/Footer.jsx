@@ -84,14 +84,14 @@ export default function Footer() {
           {/* CENTER: QUICK LINKS & COPYRIGHT */}
           {/* ============================================================== */}
           <div className="flex flex-col items-center gap-2 text-center">
-            <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-medium text-zinc-600">
-              <Link href="/about" className="hover:text-black transition-colors">About</Link>
-              <Link href="/#skills" className="hover:text-black transition-colors">Skills</Link>
-              <Link href="/projects" className="hover:text-black transition-colors">Projects</Link>
-              <Link href="/blogs" className="hover:text-black transition-colors">Blog</Link>
-              <Link href="/#experience" className="hover:text-black transition-colors">Experience</Link>
-              <Link href="/#education" className="hover:text-black transition-colors">Education</Link>
-              <Link href="/contact" className="hover:text-black transition-colors">Contact</Link>
+            <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 text-xs font-medium text-zinc-700">
+              <Link href="/about" className="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg hover:text-black transition-colors">About</Link>
+              <Link href="/#skills" className="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg hover:text-black transition-colors">Skills</Link>
+              <Link href="/projects" className="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg hover:text-black transition-colors">Projects</Link>
+              <Link href="/blogs" className="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg hover:text-black transition-colors">Blog</Link>
+              <Link href="/#experience" className="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg hover:text-black transition-colors">Experience</Link>
+              <Link href="/#education" className="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg hover:text-black transition-colors">Education</Link>
+              <Link href="/contact" className="inline-flex items-center min-h-[38px] px-2.5 py-1.5 rounded-lg hover:text-black transition-colors">Contact</Link>
             </nav>
             <p className="text-xs sm:text-[13px] text-zinc-600 font-normal">
               © {new Date().getFullYear()} Shiva Vishwakarma · Software &amp; MERN Stack Developer in Lucknow.

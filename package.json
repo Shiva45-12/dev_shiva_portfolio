@@ -32,5 +32,11 @@
     "pngjs": "^7.0.0",
     "tailwindcss": "^4.3.4",
     "vite": "^8.3.6"
-  }
+  },
+  "browserslist": [
+    "Chrome >= 100",
+    "Edge >= 100",
+    "Firefox >= 100",
+    "Safari >= 15.4"
+  ]
 }

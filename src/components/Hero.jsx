@@ -80,10 +80,14 @@ export default function Hero() {
         aria-hidden="true"
         className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden"
       >
-        {/* Photorealistic 3D Claymorphic Fluid Wave Backdrop (CSS background avoids decorative empty-alt img & competing LCP preload) */}
-        <div
-          className="absolute inset-0 bg-cover bg-center opacity-90"
-          style={{ backgroundImage: `url(${heroLightBg.src})` }}
+        {/* Photorealistic 3D Claymorphic Fluid Wave Backdrop via next/image for WebP/AVIF & responsive sizing */}
+        <Image
+          src={heroLightBg}
+          alt=""
+          fill
+          sizes="100vw"
+          quality={60}
+          className="object-cover object-center opacity-90"
         />
 
         {/* Soft Ambient Claymorphic Shapes & Highlights */}
@@ -128,8 +132,9 @@ export default function Hero() {
                     src={shivaImg}
                     alt="Shiva Vishwakarma - Software Developer & MERN Stack Specialist in Lucknow"
                     priority
-                    sizes="290px"
-                    quality={85}
+                    fetchPriority="high"
+                    sizes="(max-width: 640px) 220px, 290px"
+                    quality={75}
                     className="w-auto h-[95%] object-contain drop-shadow-[0_12px_25px_rgba(0,0,0,0.18)]"
                   />
                   {/* Mobile Calligraphy Badge */}
@@ -211,8 +216,9 @@ export default function Hero() {
                   src={shivaImg}
                   alt="Shiva Vishwakarma - Software Developer & MERN Stack Specialist in Lucknow"
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 1280px) 380px, 460px"
-                  quality={85}
+                  quality={80}
                   className="w-auto h-full shrink-0 max-w-none object-contain lg:translate-y-6 drop-shadow-[0_16px_30px_rgba(0,0,0,0.18)] filter contrast-[1.03] transition-transform duration-700 ease-out hover:scale-[1.01]"
                 />
               </div>

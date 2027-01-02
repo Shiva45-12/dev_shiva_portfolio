@@ -2,6 +2,7 @@
 /* global process */
 
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, FolderKanban } from 'lucide-react';
 import { SiGithub } from 'react-icons/si';
@@ -11,6 +12,38 @@ import {
   isPublishedProject,
   resolveProjectImage,
 } from '../utils/projectSeo';
+
+function ProjectCardImage({ src, alt }) {
+  const [imgSrc, setImgSrc] = useState(src || '/hero-light-bg.jpg');
+
+  useEffect(() => {
+    setImgSrc(src || '/hero-light-bg.jpg');
+  }, [src]);
+
+  return (
+    <Image
+      src={imgSrc}
+      alt={alt}
+      fill
+      sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 380px"
+      quality={75}
+      loading="lazy"
+      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+      onError={() => {
+        if (imgSrc.includes('project-')) {
+          const match = imgSrc.match(/(project-[^/?#]+\.jpg)/i);
+          if (match && !imgSrc.includes('/assets/')) {
+            setImgSrc(`/assets/${match[1]}`);
+            return;
+          }
+        }
+        if (imgSrc !== '/hero-light-bg.jpg') {
+          setImgSrc('/hero-light-bg.jpg');
+        }
+      }}
+    />
+  );
+}
 
 export default function Projects({ initialProjects }) {
   const hasInitialProjects = Array.isArray(initialProjects);
@@ -170,27 +203,9 @@ export default function Projects({ initialProjects }) {
                         >
                           <article className="group relative flex h-full flex-col overflow-hidden rounded-[24px] border border-slate-200/90 bg-white shadow-[0_6px_24px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:border-slate-300 hover:shadow-[0_18px_42px_rgba(15,23,42,0.13)]">
                             <div className="relative block aspect-[2/1] w-full overflow-hidden bg-slate-100">
-                              <img
+                              <ProjectCardImage
                                 src={imageSrc}
                                 alt={project.imageAlt || `${projectTitle} project preview`}
-                                width={640}
-                                height={320}
-                                loading={index < 3 ? 'eager' : 'lazy'}
-                                decoding="async"
-                                fetchPriority={index === 0 ? 'high' : undefined}
-                                className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                                onError={(e) => {
-                                  const target = e.currentTarget;
-                                  const src = target.src;
-                                  if (src.includes('project-')) {
-                                    const match = src.match(/(project-[^/?#]+\.jpg)/i);
-                                    if (match && !src.includes('/assets/')) {
-                                      target.src = `/assets/${match[1]}`;
-                                      return;
-                                    }
-                                  }
-                                  target.src = '/hero-light-bg.jpg';
-                                }}
                               />
                               <div
                                 aria-hidden="true"

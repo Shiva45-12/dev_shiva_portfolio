@@ -20,6 +20,7 @@ const nextConfig = (phase) => ({
   compress: true,
   poweredByHeader: false,
   experimental: {
+    inlineCss: true,
     optimizePackageImports: [
       'lucide-react',
       'react-icons',
